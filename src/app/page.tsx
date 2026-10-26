@@ -9,7 +9,6 @@ import {
   Headphones,
   Watch,
   Tv,
-  Cpu,
   Sparkles,
   ShieldCheck,
   Truck,
@@ -72,49 +71,47 @@ export default function HomePage() {
     setSort("newest");
   };
 
-  const categoryIcons: Record<string, any> = {
-    mobiles: Smartphone,
-    electronics: Laptop,
-    audio: Headphones,
-    wearables: Watch,
-    appliances: Tv,
-  };
-
   return (
-    <div className="space-y-8 pb-16 pt-6">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        {/* 1. Hero Section */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-8 sm:p-12 shadow-2xl border border-slate-800">
-          <div className="relative z-10 max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/30 text-indigo-300 text-xs font-semibold backdrop-blur-md">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+    <div className="space-y-10 pb-20 pt-8">
+      <div className="max-w-[1600px] mx-auto px-6 lg:px-12 space-y-10">
+        {/* 1. Hero Section - Fluid Headline clamp(2.5rem, 5vw, 4.5rem) */}
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-8 sm:p-14 lg:p-16 shadow-2xl border border-slate-800">
+          <div className="relative z-10 max-w-4xl space-y-5">
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-400/30 text-indigo-300 text-sm font-semibold backdrop-blur-md">
+              <Sparkles className="w-5 h-5 text-indigo-400" />
               <span>Next-Gen Electronics & High Performance Audio</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+
+            {/* Fluid clamp typography */}
+            <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-black tracking-tight leading-[1.1] text-balance">
               Premium Hardware for Creators, Gamers & Engineers.
             </h1>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Curated flagship smartphones, noise-canceling acoustics, and professional computing gear. Powered by Omnipay multi-gateway checkout.
+
+            {/* 17-20px line-height 1.6 body text */}
+            <p className="text-slate-300 text-lg sm:text-xl leading-[1.6] max-w-3xl">
+              Curated flagship smartphones, studio-grade acoustics, and professional computing gear. Powered by an Omnipay-standardized multi-gateway architecture.
             </p>
           </div>
 
-          {/* Value props */}
-          <div className="mt-8 pt-6 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-medium text-slate-300">
-            <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-                <Truck className="w-4 h-4" />
+          {/* Feature/trust icons: 28-32px inside 44-48px rounded container */}
+          <div className="mt-12 pt-8 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm sm:text-base font-semibold text-slate-200">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                <Truck className="w-7 h-7" />
               </div>
               <span>Free Express Doorstep Delivery</span>
             </div>
-            <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
-                <ShieldCheck className="w-4 h-4" />
+
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center flex-shrink-0">
+                <ShieldCheck className="w-7 h-7" />
               </div>
               <span>1-Year Official Brand Warranty</span>
             </div>
-            <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
-                <RotateCcw className="w-4 h-4" />
+
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center flex-shrink-0">
+                <RotateCcw className="w-7 h-7" />
               </div>
               <span>Hassle-Free 7-Day Returns</span>
             </div>
@@ -139,46 +136,49 @@ export default function HomePage() {
           />
         </section>
 
-        {/* 3. Catalog Section */}
-        <section className="space-y-6">
+        {/* 3. Catalog Section - Section heading: 28-36px */}
+        <section className="space-y-7">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
                 <span>Featured Tech Catalog</span>
-                <span className="text-xs font-bold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full border border-indigo-200">
-                  {products.length} Products
+                <span className="text-sm font-bold bg-indigo-50 text-indigo-700 px-3.5 py-1 rounded-full border border-indigo-200">
+                  {products.length} Products Available
                 </span>
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Real-time inventory in stock with instant dispatch
+              <p className="text-sm sm:text-base text-slate-500 mt-1">
+                Real-time warehouse stock verified for instant dispatch
               </p>
             </div>
           </div>
 
-          {/* Grid */}
+          {/* Grid: 1 col on phones, 2 on mobile, 3 on tablet, 4 on laptop, 5 on 1536px+ */}
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                <div key={i} className="bg-white p-4 rounded-2xl border border-slate-200 animate-pulse space-y-4">
-                  <div className="aspect-square bg-slate-100 rounded-xl" />
-                  <div className="h-4 bg-slate-200 rounded w-3/4" />
-                  <div className="h-3 bg-slate-100 rounded w-1/2" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-7">
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => (
+                <div key={i} className="bg-white p-6 rounded-2xl border border-slate-200 animate-pulse space-y-4">
+                  <div className="aspect-square bg-slate-100 rounded-2xl" />
+                  <div className="h-5 bg-slate-200 rounded w-3/4" />
+                  <div className="h-4 bg-slate-100 rounded w-1/2" />
+                  <div className="h-12 bg-slate-200 rounded-2xl mt-4" />
                 </div>
               ))}
             </div>
           ) : products.length === 0 ? (
-            <div className="bg-white p-12 text-center rounded-2xl border border-slate-200 shadow-sm space-y-3">
-              <h3 className="text-base font-bold text-slate-800">No matching electronics found</h3>
-              <p className="text-xs text-slate-500">Try modifying your filter or clear your search input.</p>
+            <div className="bg-white p-16 text-center rounded-3xl border border-slate-200 shadow-sm space-y-4">
+              <h3 className="text-xl font-bold text-slate-800">No matching electronics found</h3>
+              <p className="text-sm sm:text-base text-slate-500 max-w-md mx-auto">
+                We couldn&apos;t find any items matching your criteria. Try adjusting keywords or clear category filters.
+              </p>
               <button
                 onClick={handleReset}
-                className="px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl shadow-sm"
+                className="h-12 px-6 bg-indigo-600 text-white text-sm sm:text-base font-bold rounded-2xl shadow-lg shadow-indigo-600/25 transition active:scale-95"
               >
                 Reset Filters
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-7">
               {products.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

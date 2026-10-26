@@ -171,11 +171,11 @@ export default function AdminPage() {
 
   if (authLoading || loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-8 animate-pulse space-y-4">
-        <div className="h-6 w-48 bg-slate-200 rounded" />
-        <div className="grid grid-cols-4 gap-4">
+      <div className="max-w-[1600px] mx-auto px-6 lg:px-12 py-12 animate-pulse space-y-6">
+        <div className="h-10 w-64 bg-slate-200 rounded-2xl" />
+        <div className="grid grid-cols-4 gap-6">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-20 bg-slate-200 rounded" />
+            <div key={i} className="h-28 bg-slate-200 rounded-3xl" />
           ))}
         </div>
       </div>
@@ -184,17 +184,17 @@ export default function AdminPage() {
 
   if (user?.role !== "ADMIN") {
     return (
-      <div className="max-w-md mx-auto text-center py-20 px-4 space-y-3">
-        <div className="w-14 h-14 bg-blue-50 text-blue-700 rounded-full flex items-center justify-center mx-auto">
+      <div className="max-w-md mx-auto text-center py-24 px-6 space-y-4">
+        <div className="w-16 h-16 bg-indigo-50 text-indigo-700 rounded-3xl flex items-center justify-center mx-auto">
           <Store className="w-8 h-8" />
         </div>
-        <h2 className="text-base font-bold text-slate-900">Admin Authentication Required</h2>
-        <p className="text-xs text-slate-500">
-          Sign in with administrator credentials (<code className="text-blue-700">admin@codec.com</code>) to manage store inventory.
+        <h2 className="text-xl font-bold text-slate-900">Admin Authentication Required</h2>
+        <p className="text-base text-slate-500">
+          Sign in with administrator credentials (<code className="text-indigo-600 font-bold">admin@codec.com</code>) to manage store inventory.
         </p>
         <Link
           href="/login"
-          className="inline-block px-5 py-2 bg-blue-700 text-white font-bold rounded text-xs shadow-xs"
+          className="inline-block h-12 px-6 bg-indigo-600 text-white font-bold rounded-2xl text-base shadow-md"
         >
           Go to Sign In
         </Link>
@@ -203,83 +203,87 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 space-y-6">
+    <div className="max-w-[1600px] mx-auto px-6 lg:px-12 py-10 space-y-8">
       {/* Admin Header */}
-      <div className="bg-white p-4 rounded-sm border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-blue-50 text-blue-700 rounded">
-            <Store className="w-6 h-6" />
+      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-6">
+        <div className="flex items-center gap-4">
+          <div className="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+            <Store className="w-7 h-7" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-slate-900">Pranav Electronics • Store Operations & Inventory</h1>
-            <p className="text-xs text-slate-500">Mini-project administration panel for managing catalog and customer orders</p>
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Pranav Tech • Operations & Inventory Hub
+            </h1>
+            <p className="text-sm sm:text-base text-slate-500 mt-0.5">
+              Admin dashboard for managing catalog listings, warehouse inventory, and orders
+            </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <button
             onClick={() => setIsAddOpen(true)}
-            className="px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold rounded flex items-center gap-1.5 shadow-xs transition"
+            className="h-12 px-6 bg-indigo-600 hover:bg-indigo-700 text-white text-sm sm:text-base font-bold rounded-2xl flex items-center gap-2 shadow-lg shadow-indigo-600/25 transition cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-5 h-5" />
             <span>Add New Product</span>
           </button>
           <button
             onClick={loadData}
-            className="p-1.5 border border-slate-300 rounded text-slate-600 hover:bg-slate-50"
+            className="h-12 w-12 border border-slate-300 rounded-2xl text-slate-600 hover:bg-slate-50 flex items-center justify-center transition cursor-pointer"
             title="Refresh"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
+            <RefreshCw className="w-5 h-5" />
           </button>
         </div>
       </div>
 
-      {/* Metrics */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-white p-4 rounded-sm border border-slate-200 shadow-xs space-y-1">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+      {/* Metrics - 24-32px bold numbers */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+          <span className="text-sm font-bold text-slate-400 uppercase tracking-wider block">
             Total Revenue
           </span>
-          <span className="text-xl font-extrabold text-slate-900">
+          <span className="text-2xl sm:text-3xl font-black text-slate-900 block">
             ₹{stats?.totalRevenue?.toLocaleString("en-IN") || "0"}
           </span>
-          <p className="text-[10px] text-[#388e3c] font-semibold">Processed Sales</p>
+          <p className="text-sm text-emerald-600 font-semibold">Processed Online Sales</p>
         </div>
 
-        <div className="bg-white p-4 rounded-sm border border-slate-200 shadow-xs space-y-1">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+        <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+          <span className="text-sm font-bold text-slate-400 uppercase tracking-wider block">
             Active Catalog Items
           </span>
-          <span className="text-xl font-extrabold text-slate-900">{stats?.productCount || 0}</span>
-          <p className="text-[10px] text-slate-500">{categories.length} Categories</p>
+          <span className="text-2xl sm:text-3xl font-black text-slate-900 block">{stats?.productCount || 0}</span>
+          <p className="text-sm text-slate-500">{categories.length} Categories Live</p>
         </div>
 
-        <div className="bg-white p-4 rounded-sm border border-slate-200 shadow-xs space-y-1">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-            Total Customer Orders
+        <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+          <span className="text-sm font-bold text-slate-400 uppercase tracking-wider block">
+            Customer Orders
           </span>
-          <span className="text-xl font-extrabold text-slate-900">{stats?.orderCount || 0}</span>
-          <p className="text-[10px] text-slate-500">All Time</p>
+          <span className="text-2xl sm:text-3xl font-black text-slate-900 block">{stats?.orderCount || 0}</span>
+          <p className="text-sm text-slate-500">Fulfilled & Active</p>
         </div>
 
-        <div className="bg-white p-4 rounded-sm border border-slate-200 shadow-xs space-y-1">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-            Low Stock Alert
+        <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+          <span className="text-sm font-bold text-slate-400 uppercase tracking-wider block">
+            Low Stock Alerts
           </span>
-          <span className="text-xl font-extrabold text-amber-600">
+          <span className="text-2xl sm:text-3xl font-black text-amber-600 block">
             {stats?.lowStockProducts?.length || 0}
           </span>
-          <p className="text-[10px] text-amber-600 font-semibold">&le; 15 units remaining</p>
+          <p className="text-sm text-amber-600 font-semibold">&le; 15 units remaining</p>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 border-b border-slate-200">
+      <div className="flex gap-4 border-b border-slate-200">
         <button
           onClick={() => setActiveTab("inventory")}
-          className={`pb-2.5 px-3 text-xs font-bold border-b-2 transition ${
+          className={`pb-3 px-4 text-sm sm:text-base font-bold border-b-2 transition cursor-pointer ${
             activeTab === "inventory"
-              ? "border-blue-700 text-blue-700"
+              ? "border-indigo-600 text-indigo-600"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -287,9 +291,9 @@ export default function AdminPage() {
         </button>
         <button
           onClick={() => setActiveTab("orders")}
-          className={`pb-2.5 px-3 text-xs font-bold border-b-2 transition ${
+          className={`pb-3 px-4 text-sm sm:text-base font-bold border-b-2 transition cursor-pointer ${
             activeTab === "orders"
-              ? "border-blue-700 text-blue-700"
+              ? "border-indigo-600 text-indigo-600"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -299,16 +303,16 @@ export default function AdminPage() {
 
       {/* Table 1: Inventory */}
       {activeTab === "inventory" && (
-        <div className="bg-white rounded-sm border border-slate-200 shadow-xs overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider border-b border-slate-200">
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table className="w-full text-left text-sm sm:text-base">
+            <thead className="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider text-sm border-b border-slate-200">
               <tr>
-                <th className="py-2.5 px-4">Item</th>
-                <th className="py-2.5 px-4">Category</th>
-                <th className="py-2.5 px-4">Selling Price</th>
-                <th className="py-2.5 px-4">Stock Units</th>
-                <th className="py-2.5 px-4">Status</th>
-                <th className="py-2.5 px-4 text-right">Actions</th>
+                <th className="py-4 px-6">Product</th>
+                <th className="py-4 px-6">Category</th>
+                <th className="py-4 px-6">Price</th>
+                <th className="py-4 px-6">Stock Units</th>
+                <th className="py-4 px-6">Status</th>
+                <th className="py-4 px-6 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -316,31 +320,31 @@ export default function AdminPage() {
                 const isEditing = editingId === item.id;
 
                 return (
-                  <tr key={item.id} className="hover:bg-slate-50">
-                    <td className="py-2.5 px-4">
-                      <div className="flex items-center gap-3">
+                  <tr key={item.id} className="hover:bg-slate-50/80 transition">
+                    <td className="py-4 px-6">
+                      <div className="flex items-center gap-4">
                         <img
                           src={item.imageUrl}
                           alt={item.title}
-                          className="w-10 h-10 object-contain p-1 border border-slate-200 rounded"
+                          className="w-14 h-14 object-contain p-1.5 border border-slate-200 rounded-xl bg-slate-50 flex-shrink-0"
                         />
-                        <span className="font-bold text-slate-900 truncate max-w-xs block">
+                        <span className="font-bold text-slate-900 truncate max-w-sm block">
                           {item.title}
                         </span>
                       </div>
                     </td>
 
-                    <td className="py-2.5 px-4 text-slate-600 font-medium">
+                    <td className="py-4 px-6 text-slate-600 font-medium">
                       {item.category?.name || "General"}
                     </td>
 
-                    <td className="py-2.5 px-4">
+                    <td className="py-4 px-6">
                       {isEditing ? (
                         <input
                           type="number"
                           value={editPrice}
                           onChange={(e) => setEditPrice(e.target.value)}
-                          className="w-24 px-2 py-0.5 border border-blue-700 rounded text-xs font-bold"
+                          className="w-28 h-10 px-3 border border-indigo-600 rounded-xl text-sm font-bold"
                         />
                       ) : (
                         <span className="font-extrabold text-slate-900">
@@ -349,69 +353,72 @@ export default function AdminPage() {
                       )}
                     </td>
 
-                    <td className="py-2.5 px-4">
+                    <td className="py-4 px-6">
                       {isEditing ? (
                         <input
                           type="number"
                           value={editStock}
                           onChange={(e) => setEditStock(e.target.value)}
-                          className="w-20 px-2 py-0.5 border border-blue-700 rounded text-xs font-bold"
+                          className="w-24 h-10 px-3 border border-indigo-600 rounded-xl text-sm font-bold"
                         />
                       ) : (
                         <span className="font-bold text-slate-800">{item.stock}</span>
                       )}
                     </td>
 
-                    <td className="py-2.5 px-4">
+                    <td className="py-4 px-6">
                       {item.stock <= 0 ? (
-                        <span className="bg-red-50 text-red-600 text-[10px] font-bold px-1.5 py-0.5 rounded border border-red-200">
+                        <span className="bg-red-50 text-red-600 text-sm font-bold px-3 py-1 rounded-full border border-red-200">
                           Out of Stock
                         </span>
                       ) : item.stock <= 15 ? (
-                        <span className="bg-amber-50 text-amber-700 text-[10px] font-bold px-1.5 py-0.5 rounded border border-amber-200">
+                        <span className="bg-amber-50 text-amber-700 text-sm font-bold px-3 py-1 rounded-full border border-amber-200">
                           Low ({item.stock})
                         </span>
                       ) : (
-                        <span className="bg-emerald-50 text-[#388e3c] text-[10px] font-bold px-1.5 py-0.5 rounded border border-emerald-200">
+                        <span className="bg-emerald-50 text-emerald-700 text-sm font-bold px-3 py-1 rounded-full border border-emerald-200">
                           In Stock
                         </span>
                       )}
                     </td>
 
-                    <td className="py-2.5 px-4 text-right">
-                      <div className="flex items-center justify-end gap-1">
+                    <td className="py-4 px-6 text-right">
+                      <div className="flex items-center justify-end gap-2">
                         {isEditing ? (
                           <>
                             <button
                               onClick={() => handleSaveEdit(item.id)}
-                              className="p-1 text-[#388e3c] hover:bg-emerald-50 rounded"
+                              className="h-10 px-3.5 text-emerald-700 hover:bg-emerald-50 rounded-xl border border-emerald-200 flex items-center gap-1.5 cursor-pointer font-bold text-sm"
                               title="Save"
                             >
-                              <Check className="w-3.5 h-3.5" />
+                              <Check className="w-[18px] h-[18px]" />
+                              <span>Save</span>
                             </button>
                             <button
                               onClick={() => setEditingId(null)}
-                              className="p-1 text-slate-400 hover:bg-slate-100 rounded"
+                              className="h-10 px-3 text-slate-400 hover:bg-slate-100 rounded-xl cursor-pointer"
                               title="Cancel"
                             >
-                              <X className="w-3.5 h-3.5" />
+                              <X className="w-[18px] h-[18px]" />
                             </button>
                           </>
                         ) : (
                           <>
                             <button
                               onClick={() => handleStartEdit(item)}
-                              className="p-1 text-slate-500 hover:text-blue-700 hover:bg-blue-50 rounded"
+                              className="h-10 px-3.5 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition flex items-center gap-1.5 cursor-pointer font-semibold text-sm"
                               title="Edit Price & Stock"
                             >
-                              <Edit2 className="w-3.5 h-3.5" />
+                              <Edit2 className="w-[18px] h-[18px]" />
+                              <span>Edit</span>
                             </button>
                             <button
                               onClick={() => handleDeleteProduct(item.id, item.title)}
-                              className="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded"
+                              className="h-10 px-3.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition flex items-center gap-1.5 cursor-pointer font-semibold text-sm"
                               title="Delete"
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-[18px] h-[18px]" />
+                              <span>Delete</span>
                             </button>
                           </>
                         )}
@@ -427,36 +434,36 @@ export default function AdminPage() {
 
       {/* Table 2: Orders */}
       {activeTab === "orders" && (
-        <div className="bg-white rounded-sm border border-slate-200 shadow-xs overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider border-b border-slate-200">
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table className="w-full text-left text-sm sm:text-base">
+            <thead className="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider text-sm border-b border-slate-200">
               <tr>
-                <th className="py-2.5 px-4">Order ID</th>
-                <th className="py-2.5 px-4">Buyer</th>
-                <th className="py-2.5 px-4">Delivery Address</th>
-                <th className="py-2.5 px-4">Total Amount</th>
-                <th className="py-2.5 px-4">Fulfillment Status</th>
+                <th className="py-4 px-6">Order ID</th>
+                <th className="py-4 px-6">Customer</th>
+                <th className="py-4 px-6">Delivery Address</th>
+                <th className="py-4 px-6">Total Amount</th>
+                <th className="py-4 px-6">Status Update</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {orders.map((ord) => (
-                <tr key={ord.id} className="hover:bg-slate-50">
-                  <td className="py-2.5 px-4 font-mono font-bold text-slate-800">
+                <tr key={ord.id} className="hover:bg-slate-50/80 transition">
+                  <td className="py-4 px-6 font-mono font-bold text-slate-900">
                     OD{ord.id.slice(0, 10).toUpperCase()}
                   </td>
-                  <td className="py-2.5 px-4">
+                  <td className="py-4 px-6">
                     <div className="font-bold text-slate-900">{ord.customerName}</div>
-                    <div className="text-[10px] text-slate-400">{ord.customerEmail}</div>
+                    <div className="text-sm text-slate-400">{ord.customerEmail}</div>
                   </td>
-                  <td className="py-2.5 px-4 max-w-xs truncate">{ord.shippingAddress}</td>
-                  <td className="py-2.5 px-4 font-extrabold text-slate-900">
+                  <td className="py-4 px-6 max-w-sm truncate">{ord.shippingAddress}</td>
+                  <td className="py-4 px-6 font-black text-slate-900">
                     ₹{ord.totalAmount.toLocaleString("en-IN")}
                   </td>
-                  <td className="py-2.5 px-4">
+                  <td className="py-4 px-6">
                     <select
                       value={ord.status}
                       onChange={(e) => handleOrderStatusUpdate(ord.id, e.target.value)}
-                      className="px-2 py-0.5 border border-slate-300 rounded text-xs font-semibold focus:outline-none focus:border-blue-700"
+                      className="h-10 px-3 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:border-indigo-600 bg-white cursor-pointer"
                     >
                       <option value="PAID">PAID / CONFIRMED</option>
                       <option value="SHIPPED">SHIPPED</option>
@@ -473,77 +480,77 @@ export default function AdminPage() {
 
       {/* Modal: List New Product */}
       {isAddOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-          <div className="bg-white rounded max-w-lg w-full p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-              <h3 className="text-sm font-bold text-slate-900">Add Product to Pranav Electronics</h3>
-              <button onClick={() => setIsAddOpen(false)} className="text-slate-400 hover:text-slate-600">
-                <X className="w-4 h-4" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-slate-950/60 backdrop-blur-sm">
+          <div className="bg-white rounded-3xl max-w-xl w-full p-8 shadow-2xl space-y-6 animate-in zoom-in-95">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-900">Add New Product to Pranav Tech</h3>
+              <button onClick={() => setIsAddOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
+                <X className="w-6 h-6" />
               </button>
             </div>
 
             {formError && (
-              <div className="p-2.5 bg-red-50 text-red-600 text-xs font-semibold rounded border border-red-200">
+              <div className="p-4 bg-red-50 text-red-600 text-sm font-semibold rounded-2xl border border-red-200">
                 {formError}
               </div>
             )}
 
-            <form onSubmit={handleAddProduct} className="space-y-3 text-xs">
+            <form onSubmit={handleAddProduct} className="space-y-4 text-sm sm:text-base">
               <div>
-                <label className="font-bold text-slate-600 block mb-1">Product Title</label>
+                <label className="font-bold text-slate-700 block mb-1.5">Product Title</label>
                 <input
                   type="text"
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="e.g. Realme Buds Air 5 Pro"
-                  className="w-full px-3 py-1.5 border border-slate-300 rounded focus:border-blue-700 focus:outline-none"
+                  placeholder="e.g. Sony WH-1000XM5 Headphones"
+                  className="w-full h-12 px-4 border border-slate-300 rounded-2xl focus:border-indigo-600 focus:outline-none bg-slate-50"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-slate-600 block mb-1">Description</label>
+                <label className="font-bold text-slate-700 block mb-1.5">Description</label>
                 <textarea
                   required
                   rows={3}
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
                   placeholder="Specifications, features..."
-                  className="w-full px-3 py-1.5 border border-slate-300 rounded focus:border-blue-700 focus:outline-none"
+                  className="w-full p-4 border border-slate-300 rounded-2xl focus:border-indigo-600 focus:outline-none bg-slate-50 text-sm sm:text-base"
                 />
               </div>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="font-bold text-slate-600 block mb-1">Price (₹)</label>
+                  <label className="font-bold text-slate-700 block mb-1.5">Price (₹)</label>
                   <input
                     type="number"
                     required
                     value={newPrice}
                     onChange={(e) => setNewPrice(e.target.value)}
-                    placeholder="4999"
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded focus:border-blue-700 focus:outline-none"
+                    placeholder="26990"
+                    className="w-full h-12 px-4 border border-slate-300 rounded-2xl focus:border-indigo-600 focus:outline-none bg-slate-50"
                   />
                 </div>
 
                 <div>
-                  <label className="font-bold text-slate-600 block mb-1">Stock</label>
+                  <label className="font-bold text-slate-700 block mb-1.5">Stock</label>
                   <input
                     type="number"
                     required
                     value={newStock}
                     onChange={(e) => setNewStock(e.target.value)}
-                    placeholder="50"
-                    className="w-full px-3 py-1.5 border border-slate-300 rounded focus:border-blue-700 focus:outline-none"
+                    placeholder="40"
+                    className="w-full h-12 px-4 border border-slate-300 rounded-2xl focus:border-indigo-600 focus:outline-none bg-slate-50"
                   />
                 </div>
 
                 <div>
-                  <label className="font-bold text-slate-600 block mb-1">Category</label>
+                  <label className="font-bold text-slate-700 block mb-1.5">Category</label>
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value)}
-                    className="w-full px-2 py-1.5 border border-slate-300 rounded focus:border-blue-700 focus:outline-none font-semibold"
+                    className="w-full h-12 px-3 border border-slate-300 rounded-2xl focus:border-indigo-600 focus:outline-none font-semibold bg-slate-50 cursor-pointer text-sm"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -555,28 +562,28 @@ export default function AdminPage() {
               </div>
 
               <div>
-                <label className="font-bold text-slate-600 block mb-1">Image URL</label>
+                <label className="font-bold text-slate-700 block mb-1.5">Image URL</label>
                 <input
                   type="url"
                   value={newImage}
                   onChange={(e) => setNewImage(e.target.value)}
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full px-3 py-1.5 border border-slate-300 rounded focus:border-blue-700 focus:outline-none"
+                  className="w-full h-12 px-4 border border-slate-300 rounded-2xl focus:border-indigo-600 focus:outline-none bg-slate-50"
                 />
               </div>
 
-              <div className="pt-2 flex gap-2">
+              <div className="pt-3 flex gap-3">
                 <button
                   type="button"
                   onClick={() => setIsAddOpen(false)}
-                  className="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded"
+                  className="flex-1 h-12 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl cursor-pointer transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 py-2 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded shadow-xs"
+                  className="flex-1 h-12 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-indigo-600/25 cursor-pointer transition"
                 >
                   {submitting ? "Saving..." : "Add Product"}
                 </button>

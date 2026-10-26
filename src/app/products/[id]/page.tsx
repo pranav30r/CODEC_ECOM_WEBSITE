@@ -44,13 +44,14 @@ export default function ProductDetailPage({
 
   if (loading) {
     return (
-      <div className="max-w-6xl mx-auto px-4 py-12 animate-pulse space-y-6">
-        <div className="h-4 w-40 bg-slate-200 rounded" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div className="max-w-[1600px] mx-auto px-6 lg:px-12 py-12 animate-pulse space-y-6">
+        <div className="h-5 w-48 bg-slate-200 rounded-xl" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div className="aspect-square bg-slate-200 rounded-3xl" />
-          <div className="space-y-4">
-            <div className="h-8 bg-slate-200 rounded w-3/4" />
-            <div className="h-12 bg-slate-200 rounded w-1/3" />
+          <div className="space-y-6">
+            <div className="h-10 bg-slate-200 rounded-xl w-3/4" />
+            <div className="h-12 bg-slate-200 rounded-xl w-1/3" />
+            <div className="h-32 bg-slate-100 rounded-2xl" />
           </div>
         </div>
       </div>
@@ -59,9 +60,10 @@ export default function ProductDetailPage({
 
   if (!product) {
     return (
-      <div className="max-w-md mx-auto text-center py-20 space-y-3">
-        <h2 className="text-lg font-bold text-slate-800">Product Not Found</h2>
-        <Link href="/" className="inline-block px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl">
+      <div className="max-w-md mx-auto text-center py-24 space-y-4">
+        <h2 className="text-xl font-bold text-slate-800">Product Not Found</h2>
+        <p className="text-base text-slate-500">The product you are looking for may have been removed or is unavailable.</p>
+        <Link href="/" className="inline-block h-12 px-6 bg-indigo-600 text-white text-base font-bold rounded-2xl shadow-md">
           Return to Storefront
         </Link>
       </div>
@@ -83,23 +85,23 @@ export default function ProductDetailPage({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      {/* Breadcrumb */}
-      <div className="text-xs text-slate-500 flex items-center gap-2">
+    <div className="max-w-[1600px] mx-auto px-6 lg:px-12 py-10 space-y-8">
+      {/* Breadcrumb - 14px font */}
+      <div className="text-sm text-slate-500 flex items-center gap-2">
         <Link href="/" className="hover:text-indigo-600 font-medium">
           Store
         </Link>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+        <ChevronRight className="w-5 h-5 text-slate-400" />
         <span>{product.category?.name || "Hardware"}</span>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-        <span className="text-slate-800 font-semibold truncate max-w-xs">{product.title}</span>
+        <ChevronRight className="w-5 h-5 text-slate-400" />
+        <span className="text-slate-800 font-semibold truncate max-w-sm">{product.title}</span>
       </div>
 
       {/* Main Split Showcase */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
         {/* Left Column: Image Showcase */}
-        <div className="md:col-span-6 bg-white rounded-3xl border border-slate-200/90 p-8 shadow-sm flex flex-col items-center justify-center">
-          <div className="relative aspect-square w-full max-w-md flex items-center justify-center">
+        <div className="md:col-span-6 bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-12 shadow-sm flex flex-col items-center justify-center">
+          <div className="relative aspect-square w-full max-w-lg flex items-center justify-center">
             <img
               src={product.imageUrl}
               alt={product.title}
@@ -109,85 +111,87 @@ export default function ProductDetailPage({
         </div>
 
         {/* Right Column: Information & Actions */}
-        <div className="md:col-span-6 space-y-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs">
-              <span className="inline-flex items-center gap-1 font-bold text-amber-900 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/80">
-                <Star className="w-3.5 h-3.5 fill-amber-400 stroke-amber-400" />
+        <div className="md:col-span-6 space-y-7">
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 text-sm">
+              <span className="inline-flex items-center gap-1.5 font-bold text-amber-950 bg-amber-50 px-3.5 py-1 rounded-full border border-amber-200/80">
+                <Star className="w-[18px] h-[18px] fill-amber-400 stroke-amber-400" />
                 <span>{product.rating.toFixed(1)}</span>
               </span>
               <span className="text-slate-400">•</span>
               <span className="text-slate-500 font-medium">Verified Customer Feedback</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+            {/* Title: 24-32px */}
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
               {product.title}
             </h1>
 
-            {/* Price section */}
-            <div className="pt-2 flex items-baseline gap-3">
-              <span className="text-3xl font-black text-slate-900">
+            {/* Price: 30-36px bold */}
+            <div className="pt-3 flex items-baseline gap-4">
+              <span className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
                 ₹{product.price.toLocaleString("en-IN")}
               </span>
-              <span className="text-base text-slate-400 line-through">
+              <span className="text-lg sm:text-xl text-slate-400 line-through">
                 ₹{mrp.toLocaleString("en-IN")}
               </span>
-              <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                {discountPercent}% OFF
+              <span className="text-sm font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                Save {discountPercent}%
               </span>
             </div>
           </div>
 
-          <p className="text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+          {/* Description: 16-18px body */}
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed border-t border-slate-100 pt-5">
             {product.description}
           </p>
 
-          {/* Quantity Selector */}
-          <div className="flex items-center gap-4">
-            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
+          {/* Quantity Selector - 48px height */}
+          <div className="flex items-center gap-5 pt-2">
+            <span className="text-sm font-bold text-slate-700 uppercase tracking-wider">
               Quantity:
             </span>
-            <div className="flex items-center border border-slate-200 rounded-xl overflow-hidden bg-white shadow-xs">
+            <div className="flex items-center border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm h-12">
               <button
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="px-3.5 py-1.5 hover:bg-slate-100 text-slate-700 font-bold transition"
+                className="h-full px-4 hover:bg-slate-100 text-slate-700 font-bold transition cursor-pointer text-base"
                 disabled={quantity <= 1}
               >
                 -
               </button>
-              <span className="px-4 text-xs font-bold text-slate-900">{quantity}</span>
+              <span className="px-5 text-base font-bold text-slate-900">{quantity}</span>
               <button
                 onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
-                className="px-3.5 py-1.5 hover:bg-slate-100 text-slate-700 font-bold transition"
+                className="h-full px-4 hover:bg-slate-100 text-slate-700 font-bold transition cursor-pointer text-base"
                 disabled={quantity >= product.stock}
               >
                 +
               </button>
             </div>
-            <span className="text-xs text-slate-400 font-medium">
+            <span className="text-sm text-slate-500 font-medium">
               ({product.stock} units currently in warehouse)
             </span>
           </div>
 
-          {/* Action CTAs */}
-          <div className="grid grid-cols-2 gap-3 pt-2">
+          {/* Action CTAs - 52px height, 16px text, 20px icons */}
+          <div className="grid grid-cols-2 gap-4 pt-3">
             <button
               onClick={handleAddToCart}
               disabled={product.stock <= 0}
-              className={`py-3.5 px-4 rounded-xl font-bold text-xs uppercase flex items-center justify-center gap-2 transition-all shadow-md ${
+              className={`h-13 sm:h-14 px-6 rounded-2xl font-bold text-sm sm:text-base uppercase flex items-center justify-center gap-2.5 transition-all shadow-xl cursor-pointer ${
                 added
-                  ? "bg-emerald-600 text-white shadow-emerald-500/20"
-                  : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-600/25 active:scale-95"
+                  ? "bg-emerald-600 text-white shadow-emerald-500/25"
+                  : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-600/30 active:scale-98"
               } disabled:opacity-40`}
             >
               {added ? (
                 <>
-                  <Check className="w-4 h-4" />
-                  <span>Added!</span>
+                  <Check className="w-5 h-5" />
+                  <span>Added to Cart!</span>
                 </>
               ) : (
                 <>
-                  <ShoppingBag className="w-4 h-4" />
+                  <ShoppingBag className="w-5 h-5" />
                   <span>Add to Cart</span>
                 </>
               )}
@@ -196,37 +200,37 @@ export default function ProductDetailPage({
             <button
               onClick={handleBuyNow}
               disabled={product.stock <= 0}
-              className="py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase rounded-xl flex items-center justify-center gap-2 shadow-md shadow-emerald-600/25 transition active:scale-95 disabled:opacity-40"
+              className="h-13 sm:h-14 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base uppercase rounded-2xl flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-600/30 transition active:scale-98 disabled:opacity-40 cursor-pointer"
             >
-              <Zap className="w-4 h-4 fill-white" />
+              <Zap className="w-5 h-5 fill-white" />
               <span>Buy Now</span>
             </button>
           </div>
 
           {/* Delivery & Pincode */}
-          <div className="pt-4 border-t border-slate-100 space-y-3 text-xs">
-            <div className="flex items-center gap-3">
-              <span className="font-bold text-slate-500">Pincode Delivery:</span>
-              <div className="flex items-center border border-slate-200 rounded-xl overflow-hidden bg-white">
-                <MapPin className="w-3.5 h-3.5 text-slate-400 ml-3" />
+          <div className="pt-6 border-t border-slate-100 space-y-4">
+            <div className="flex items-center gap-4">
+              <span className="text-sm font-bold text-slate-600">Pincode Delivery:</span>
+              <div className="flex items-center border border-slate-200 rounded-2xl overflow-hidden bg-white h-12">
+                <MapPin className="w-5 h-5 text-slate-400 ml-3.5" />
                 <input
                   type="text"
                   value={pincode}
                   onChange={(e) => setPincode(e.target.value)}
-                  className="w-24 px-2 py-1.5 text-xs font-semibold focus:outline-none"
+                  className="w-32 px-3 text-base font-semibold focus:outline-none"
                 />
                 <button
                   onClick={() => setPincodeChecked(true)}
-                  className="px-3 py-1.5 text-indigo-600 font-bold hover:bg-indigo-50 text-[11px]"
+                  className="h-full px-5 text-indigo-600 font-bold hover:bg-indigo-50 text-sm transition cursor-pointer"
                 >
                   Verify
                 </button>
               </div>
             </div>
             {pincodeChecked && (
-              <p className="text-emerald-700 font-semibold flex items-center gap-1.5">
-                <Truck className="w-4 h-4" />
-                <span>Express Free Delivery Available by Tomorrow Evening</span>
+              <p className="text-emerald-700 font-semibold text-sm sm:text-base flex items-center gap-2">
+                <Truck className="w-5 h-5" />
+                <span>Express Free Doorstep Delivery Available by Tomorrow Evening</span>
               </p>
             )}
           </div>

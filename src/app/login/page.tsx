@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
-import { ShieldCheck, User, Zap } from "lucide-react";
+import { ShieldCheck, User, Cpu } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -40,64 +40,64 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
-      <div className="bg-white rounded-lg shadow-md border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[420px]">
-        {/* Left Column: Pranav Electronics Brand */}
-        <div className="md:col-span-5 bg-gradient-to-br from-blue-900 to-blue-800 text-white p-8 flex flex-col justify-between">
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded bg-[#fbbf24] text-slate-900 flex items-center justify-center font-bold">
-                ⚡
+    <div className="max-w-4xl mx-auto px-6 py-16">
+      <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[480px]">
+        {/* Left Column: Brand Showcase */}
+        <div className="md:col-span-5 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-10 flex flex-col justify-between">
+          <div className="space-y-5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-emerald-400 text-white flex items-center justify-center font-bold">
+                <Cpu className="w-5 h-5 text-white" />
               </div>
-              <span className="font-extrabold text-base tracking-tight">PRANAV ELECTRONICS</span>
+              <span className="font-extrabold text-lg sm:text-xl tracking-tight">PRANAV TECH</span>
             </div>
-            <h2 className="text-xl font-bold tracking-tight">Welcome Back</h2>
-            <p className="text-slate-300 text-xs leading-relaxed">
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight">Welcome Back</h2>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
               Sign in to manage your cart, track orders, or access the store inventory admin dashboard.
             </p>
           </div>
-          <div className="text-[11px] text-blue-200">
-            <span className="text-[#fbbf24] font-bold">College Mini-Project</span> • Secure Auth & Payments
+          <div className="text-sm text-slate-400">
+            <span className="text-emerald-400 font-bold">College Mini-Project</span> • Secure Auth & Omnipay
           </div>
         </div>
 
         {/* Right Column: Form */}
-        <div className="md:col-span-7 p-8 flex flex-col justify-between space-y-4">
-          <div className="space-y-4">
-            {/* Quick Demo Pre-fill Buttons */}
-            <div className="p-3 bg-blue-50/70 border border-blue-100 rounded text-xs space-y-1.5">
-              <span className="font-bold text-blue-800 block text-[11px] uppercase tracking-wide">
+        <div className="md:col-span-7 p-8 sm:p-10 flex flex-col justify-between space-y-6">
+          <div className="space-y-5">
+            {/* Quick Demo Pre-fill Buttons - Min 44px height */}
+            <div className="p-4 bg-indigo-50/70 border border-indigo-100 rounded-2xl space-y-2">
+              <span className="font-bold text-indigo-900 block text-sm uppercase tracking-wider">
                 1-Click Quick Demo Sign-In:
               </span>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => handleQuickDemo("admin")}
-                  className="py-1 px-2 bg-purple-50 text-purple-700 hover:bg-purple-100 rounded font-bold border border-purple-200 text-xs flex items-center justify-center gap-1"
+                  className="h-11 px-3 bg-purple-50 text-purple-700 hover:bg-purple-100 rounded-xl font-bold border border-purple-200 text-sm flex items-center justify-center gap-2 cursor-pointer transition"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <ShieldCheck className="w-5 h-5" />
                   <span>Store Admin</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickDemo("user")}
-                  className="py-1 px-2 bg-white text-blue-700 hover:bg-slate-50 rounded font-bold border border-blue-300 text-xs flex items-center justify-center gap-1 shadow-xs"
+                  className="h-11 px-3 bg-white text-indigo-700 hover:bg-slate-50 rounded-xl font-bold border border-indigo-300 text-sm flex items-center justify-center gap-2 shadow-xs cursor-pointer transition"
                 >
-                  <User className="w-3.5 h-3.5" />
+                  <User className="w-5 h-5" />
                   <span>Customer Demo</span>
                 </button>
               </div>
             </div>
 
             {error && (
-              <div className="p-2.5 bg-red-50 text-red-600 text-xs font-semibold rounded border border-red-200">
+              <div className="p-3.5 bg-red-50 text-red-700 text-sm font-semibold rounded-2xl border border-red-200">
                 {error}
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="text-[11px] font-bold text-slate-500 uppercase block mb-1">
+                <label className="text-sm font-bold text-slate-700 block mb-1.5">
                   Email Address
                 </label>
                 <input
@@ -106,12 +106,12 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@codec.com"
-                  className="w-full px-3 py-2 border border-slate-300 rounded focus:border-blue-700 text-xs focus:outline-none transition-colors"
+                  className="w-full h-12 px-4 border border-slate-300 rounded-2xl focus:border-indigo-600 text-sm sm:text-base focus:outline-none transition-colors bg-slate-50"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-slate-500 uppercase block mb-1">
+                <label className="text-sm font-bold text-slate-700 block mb-1.5">
                   Password
                 </label>
                 <input
@@ -120,23 +120,23 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-3 py-2 border border-slate-300 rounded focus:border-blue-700 text-xs focus:outline-none transition-colors"
+                  className="w-full h-12 px-4 border border-slate-300 rounded-2xl focus:border-indigo-600 text-sm sm:text-base focus:outline-none transition-colors bg-slate-50"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs uppercase rounded shadow-xs transition"
+                className="w-full h-12 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base uppercase rounded-2xl shadow-lg shadow-indigo-600/25 transition cursor-pointer"
               >
                 {loading ? "Authenticating..." : "Sign In"}
               </button>
             </form>
           </div>
 
-          <p className="text-center text-xs text-slate-500">
+          <p className="text-center text-sm text-slate-500">
             Need an account?{" "}
-            <Link href="/register" className="font-bold text-blue-700 hover:underline">
+            <Link href="/register" className="font-bold text-indigo-600 hover:underline">
               Create an account
             </Link>
           </p>
