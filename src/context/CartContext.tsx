@@ -1,9 +1,10 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { useToast } from "@/context/ToastContext";
 
 export interface CartItem {
-  id: string; // product id
+  id: string;
   title: string;
   price: number;
   imageUrl: string;
@@ -29,6 +30,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const { showToast } = useToast();
 
   useEffect(() => {
     try {
@@ -73,11 +75,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         },
       ];
     });
+    showToast(`Added ${product.title} to cart`, "success");
     setIsCartOpen(true);
   };
 
   const removeFromCart = (productId: string) => {
     setItems((prev) => prev.filter((item) => item.id !== productId));
+    showToast("Item removed from cart", "info");
   };
 
   const updateQuantity = (productId: string, quantity: number) => {
@@ -122,6 +126,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
 export function useCart() {
   const context = useContext(CartContext);
-  if (!context) throw new Error("useCart must be used within a CartProvider");
+  if (!context) {
+    throw new Error("useCart must be used within a CartProvider");
+  }
   return context;
 }

@@ -10,14 +10,31 @@ export async function GET(
     const { id } = await params;
     const product = await prisma.product.findUnique({
       where: { id },
-      include: { category: true },
+      include: {
+        category: true,
+        reviews: {
+          orderBy: { createdAt: "desc" },
+        },
+      },
     });
 
     if (!product) {
       return NextResponse.json({ error: "Product not found" }, { status: 404 });
     }
 
-    return NextResponse.json(product);
+    const related = await prisma.product.findMany({
+      where: {
+        categoryId: product.categoryId,
+        id: { not: product.id },
+      },
+      take: 4,
+      include: {
+        category: true,
+        _count: { select: { reviews: true } },
+      },
+    });
+
+    return NextResponse.json({ ...product, related });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
@@ -40,11 +57,14 @@ export async function PUT(
       where: { id },
       data: {
         title: body.title,
+        brand: body.brand,
         description: body.description,
         price: body.price !== undefined ? parseFloat(body.price) : undefined,
         stock: body.stock !== undefined ? parseInt(body.stock, 10) : undefined,
         imageUrl: body.imageUrl,
         categoryId: body.categoryId,
+        badge: body.badge,
+        isFeatured: body.isFeatured !== undefined ? Boolean(body.isFeatured) : undefined,
         rating: body.rating !== undefined ? parseFloat(body.rating) : undefined,
       },
       include: { category: true },

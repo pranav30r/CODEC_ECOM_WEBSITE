@@ -39,8 +39,47 @@ export default function CheckoutPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  // Promo / Coupon state
+  const [couponInput, setCouponInput] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<{
+    code: string;
+    label: string;
+    discountAmount: number;
+  } | null>(null);
+  const [couponError, setCouponError] = useState("");
+  const [checkingCoupon, setCheckingCoupon] = useState(false);
+
   const totalMrp = items.reduce((sum, item) => sum + Math.round(item.price * 1.25) * item.quantity, 0);
   const totalSavings = totalMrp - subtotal;
+  const finalPayable = Math.max(0, subtotal - (appliedCoupon?.discountAmount || 0));
+
+  const handleApplyCoupon = async () => {
+    if (!couponInput.trim()) return;
+    setCheckingCoupon(true);
+    setCouponError("");
+    try {
+      const res = await fetch("/api/coupons/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: couponInput, subtotal }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setAppliedCoupon(null);
+        setCouponError(data.error || "Invalid promo code");
+      } else {
+        setAppliedCoupon({
+          code: data.code,
+          label: data.label,
+          discountAmount: data.discountAmount,
+        });
+      }
+    } catch {
+      setCouponError("Unable to validate coupon right now.");
+    } finally {
+      setCheckingCoupon(false);
+    }
+  };
 
   const handleCheckout = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -70,6 +109,7 @@ export default function CheckoutPage() {
           shippingAddress: fullAddress,
           useStripeDirect: paymentOption === "stripe",
           paymentMethod: paymentOption,
+          couponCode: appliedCoupon?.code || undefined,
           paymentDetails:
             paymentOption === "card"
               ? { cardNumber, cardExpiry, cardCvv }
@@ -402,6 +442,48 @@ export default function CheckoutPage() {
               ))}
             </div>
 
+            {/* Promo Code Box */}
+            <div className="pt-4 border-t border-slate-100 space-y-2.5">
+              <label className="text-sm font-bold text-slate-700 block">
+                Promo Code (Try: PRANAV10, TECH1500)
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={couponInput}
+                  onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                  placeholder="Enter promo code"
+                  className="flex-1 h-12 px-4 rounded-2xl border border-slate-200 bg-slate-50 text-base font-mono uppercase focus:bg-white focus:border-indigo-600 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={handleApplyCoupon}
+                  disabled={checkingCoupon || !couponInput.trim()}
+                  className="h-12 px-5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl text-sm transition cursor-pointer disabled:opacity-40"
+                >
+                  {checkingCoupon ? "..." : "Apply"}
+                </button>
+              </div>
+              {couponError && <p className="text-sm font-semibold text-red-600">{couponError}</p>}
+              {appliedCoupon && (
+                <div className="flex items-center justify-between bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2.5 rounded-xl text-sm font-semibold">
+                  <span>
+                    {appliedCoupon.code} applied (-₹{appliedCoupon.discountAmount.toLocaleString("en-IN")})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAppliedCoupon(null);
+                      setCouponInput("");
+                    }}
+                    className="text-emerald-700 underline font-bold cursor-pointer"
+                  >
+                    Remove
+                  </button>
+                </div>
+              )}
+            </div>
+
             <div className="pt-4 border-t border-slate-100 space-y-2.5 text-sm sm:text-base text-slate-600">
               <div className="flex justify-between">
                 <span>Subtotal</span>
@@ -411,13 +493,19 @@ export default function CheckoutPage() {
                 <span>Store Discount</span>
                 <span>- ₹{totalSavings.toLocaleString("en-IN")}</span>
               </div>
+              {appliedCoupon && (
+                <div className="flex justify-between text-emerald-600 font-bold">
+                  <span>Promo ({appliedCoupon.code})</span>
+                  <span>- ₹{appliedCoupon.discountAmount.toLocaleString("en-IN")}</span>
+                </div>
+              )}
               <div className="flex justify-between">
                 <span>Express Shipping</span>
                 <span className="text-emerald-600 font-bold">Free</span>
               </div>
               <div className="pt-3 border-t border-slate-200 flex justify-between text-xl sm:text-2xl font-black text-slate-900">
                 <span>Total Amount</span>
-                <span className="text-indigo-600">₹{subtotal.toLocaleString("en-IN")}</span>
+                <span className="text-indigo-600">₹{finalPayable.toLocaleString("en-IN")}</span>
               </div>
             </div>
 
@@ -436,7 +524,7 @@ export default function CheckoutPage() {
               ) : (
                 <>
                   <Lock className="w-5 h-5" />
-                  <span>Pay ₹{subtotal.toLocaleString("en-IN")} Now</span>
+                  <span>Pay ₹{finalPayable.toLocaleString("en-IN")} Now</span>
                 </>
               )}
             </button>

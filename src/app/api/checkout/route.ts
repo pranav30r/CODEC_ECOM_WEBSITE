@@ -2,11 +2,13 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { Omnipay } from "@/lib/omnipay";
+import { evaluateCoupon } from "@/lib/coupons";
 
 export async function POST(req: Request) {
   try {
     const user = await getCurrentUser();
-    const { items, customerName, customerEmail, shippingAddress, useStripeDirect } = await req.json();
+    const { items, customerName, customerEmail, shippingAddress, useStripeDirect, couponCode } =
+      await req.json();
 
     if (!items || !items.length) {
       return NextResponse.json({ error: "Cart is empty" }, { status: 400 });
@@ -16,8 +18,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Shipping details are required" }, { status: 400 });
     }
 
-    // Verify products and calculate total
-    let total = 0;
+    // Verify products and calculate subtotal
+    let subtotal = 0;
     const validatedItems: { productId: string; quantity: number; unitPrice: number; title: string }[] = [];
 
     for (const item of items) {
@@ -28,7 +30,7 @@ export async function POST(req: Request) {
       if (product.stock < item.quantity) {
         return NextResponse.json({ error: `Not enough stock for ${product.title}` }, { status: 400 });
       }
-      total += product.price * item.quantity;
+      subtotal += product.price * item.quantity;
       validatedItems.push({
         productId: product.id,
         quantity: item.quantity,
@@ -37,6 +39,18 @@ export async function POST(req: Request) {
       });
     }
 
+    // Server-side coupon verification
+    let discountAmount = 0;
+    let appliedCoupon: string | null = null;
+    if (couponCode && typeof couponCode === "string" && couponCode.trim()) {
+      const couponRes = evaluateCoupon(couponCode, subtotal);
+      if (couponRes.valid) {
+        discountAmount = couponRes.discountAmount;
+        appliedCoupon = couponRes.code;
+      }
+    }
+
+    const finalTotal = Math.max(0, subtotal - discountAmount);
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001";
     const gatewayName = useStripeDirect ? "Stripe" : "Manual";
 
@@ -45,9 +59,9 @@ export async function POST(req: Request) {
 
     // 2. Dispatch Omnipay Purchase Request
     const omnipayResponse = await gateway.purchase({
-      amount: total,
+      amount: finalTotal,
       currency: "INR",
-      description: `Pranav Electronics Order (${validatedItems.length} items)`,
+      description: `Pranav Tech Order (${validatedItems.length} items)`,
       customerEmail,
       customerName,
       shippingAddress,
@@ -69,7 +83,9 @@ export async function POST(req: Request) {
         customerName,
         customerEmail,
         shippingAddress,
-        totalAmount: total,
+        totalAmount: finalTotal,
+        discountAmount,
+        couponCode: appliedCoupon,
         status: "PAID",
         stripeSessionId: txnRef,
         items: {

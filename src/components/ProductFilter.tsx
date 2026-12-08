@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Search, RotateCcw } from "lucide-react";
+import { Search, RotateCcw, Check } from "lucide-react";
 
 interface Category {
   id: string;
@@ -12,17 +12,26 @@ interface Category {
 interface ProductFilterProps {
   categories: Category[];
   search: string;
-  setSearch: (val: string) => void;
+  setSearch: (s: string) => void;
   selectedCategory: string;
-  setSelectedCategory: (val: string) => void;
+  setSelectedCategory: (slug: string) => void;
   minPrice: string;
   setMinPrice: (val: string) => void;
   maxPrice: string;
   setMaxPrice: (val: string) => void;
+  inStockOnly: boolean;
+  setInStockOnly: (val: boolean) => void;
   sort: string;
-  setSort: (val: string) => void;
+  setSort: (s: string) => void;
   onReset: () => void;
 }
+
+const PRICE_PRESETS = [
+  { label: "All Prices", min: "", max: "" },
+  { label: "Under ₹25,000", min: "", max: "25000" },
+  { label: "₹25,000 – ₹75,000", min: "25000", max: "75000" },
+  { label: "₹75,000+", min: "75000", max: "" },
+];
 
 export default function ProductFilter({
   categories,
@@ -34,75 +43,100 @@ export default function ProductFilter({
   setMinPrice,
   maxPrice,
   setMaxPrice,
+  inStockOnly,
+  setInStockOnly,
   sort,
   setSort,
   onReset,
 }: ProductFilterProps) {
   return (
-    <div className="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-6 space-y-6">
-      {/* Search Input - 48-52px Tall */}
-      <div className="relative">
-        <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Filter by keyword, model, or technical feature..."
-          className="w-full h-12 pl-12 pr-20 bg-slate-50 border border-slate-200 rounded-2xl text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:bg-white transition-all text-slate-800"
-        />
-        {search && (
+    <div className="border-b border-neutral-200 pb-6 space-y-5">
+      {/* Category Tabs */}
+      <div className="flex flex-wrap items-center gap-2.5">
+        <button
+          onClick={() => setSelectedCategory("all")}
+          className={`h-11 px-5 rounded-full text-sm font-semibold transition cursor-pointer ${
+            selectedCategory === "all"
+              ? "bg-[#111111] text-white"
+              : "bg-[#f5f5f7] text-neutral-700 hover:bg-neutral-200"
+          }`}
+        >
+          All Hardware
+        </button>
+        {categories.map((cat) => (
           <button
-            onClick={() => setSearch("")}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500 hover:text-slate-800 bg-slate-200 px-3.5 py-1.5 rounded-xl transition"
-          >
-            Clear
-          </button>
-        )}
-      </div>
-
-      {/* Filter Row: Category pills & Sort options */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
-        {/* Category Pills - 40-44px tall with px-5 */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="text-sm font-bold text-slate-400 uppercase tracking-wider mr-1">
-            Category:
-          </span>
-          <button
-            onClick={() => setSelectedCategory("all")}
-            className={`h-11 px-5 rounded-2xl text-sm font-semibold transition-all flex items-center justify-center cursor-pointer ${
-              selectedCategory === "all"
-                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+            key={cat.id}
+            onClick={() => setSelectedCategory(cat.slug)}
+            className={`h-11 px-5 rounded-full text-sm font-semibold transition cursor-pointer ${
+              selectedCategory === cat.slug
+                ? "bg-[#111111] text-white"
+                : "bg-[#f5f5f7] text-neutral-700 hover:bg-neutral-200"
             }`}
           >
-            All Products
+            {cat.name}
           </button>
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.slug)}
-              className={`h-11 px-5 rounded-2xl text-sm font-semibold transition-all flex items-center justify-center cursor-pointer ${
-                selectedCategory === cat.slug
-                  ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-              }`}
-            >
-              {cat.name}
-            </button>
-          ))}
+        ))}
+      </div>
+
+      {/* Filter Controls Row */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* Keyword Filter */}
+          <div className="relative w-full sm:w-72">
+            <Search className="w-5 h-5 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Filter catalog..."
+              className="w-full h-11 pl-11 pr-4 bg-[#f5f5f7] border border-transparent focus:border-neutral-400 focus:bg-white rounded-xl text-sm sm:text-base text-[#111111] focus:outline-none transition"
+            />
+          </div>
+
+          {/* Budget Presets */}
+          {PRICE_PRESETS.map((preset) => {
+            const active = minPrice === preset.min && maxPrice === preset.max;
+            return (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => {
+                  setMinPrice(preset.min);
+                  setMaxPrice(preset.max);
+                }}
+                className={`h-11 px-4 rounded-xl text-sm font-medium border transition cursor-pointer ${
+                  active
+                    ? "border-[#111111] bg-white text-[#111111] font-semibold"
+                    : "border-neutral-200 bg-white text-neutral-600 hover:border-neutral-400"
+                }`}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            onClick={() => setInStockOnly(!inStockOnly)}
+            className={`h-11 px-4 rounded-xl border text-sm font-medium flex items-center gap-2 transition cursor-pointer ${
+              inStockOnly
+                ? "border-[#111111] bg-[#111111] text-white"
+                : "border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400"
+            }`}
+          >
+            {inStockOnly && <Check className="w-[18px] h-[18px]" />}
+            <span>In Stock</span>
+          </button>
         </div>
 
-        {/* Sort & Reset Controls */}
+        {/* Sort & Reset */}
         <div className="flex items-center gap-3">
-          <span className="text-sm font-bold text-slate-400 uppercase tracking-wider">
-            Sort:
-          </span>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="h-11 px-4 rounded-2xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
+            className="h-11 px-4 rounded-xl border border-neutral-200 bg-white text-sm font-semibold text-[#111111] focus:outline-none cursor-pointer"
           >
-            <option value="newest">Featured Arrivals</option>
+            <option value="newest">Sort: Featured</option>
             <option value="price-asc">Price: Low to High</option>
             <option value="price-desc">Price: High to Low</option>
             <option value="rating">Top Rated</option>
@@ -110,11 +144,11 @@ export default function ProductFilter({
 
           <button
             onClick={onReset}
-            className="h-11 px-4 text-sm font-bold text-slate-500 hover:text-red-600 rounded-2xl hover:bg-red-50 transition-colors flex items-center gap-2 cursor-pointer border border-transparent hover:border-red-200"
-            title="Reset All Filters"
+            className="h-11 px-4 text-sm font-semibold text-neutral-500 hover:text-[#111111] rounded-xl hover:bg-[#f5f5f7] transition flex items-center gap-2 cursor-pointer"
+            title="Reset filters"
           >
             <RotateCcw className="w-[18px] h-[18px]" />
-            <span className="hidden sm:inline">Reset</span>
+            <span>Reset</span>
           </button>
         </div>
       </div>

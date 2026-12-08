@@ -16,6 +16,7 @@ model User {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
   orders       Order[]
+  reviews      Review[]
 }
 
 model Category {
@@ -28,7 +29,12 @@ model Category {
 model Product {
   id          String      @id @default(cuid())
   title       String
+  brand       String      @default("Pranav Tech")
   description String
+  highlights  String      @default("[]") // JSON string array
+  specs       String      @default("{}") // JSON key-value object
+  badge       String?     // e.g. "Bestseller", "New Launch", "Top Rated"
+  isFeatured  Boolean     @default(false)
   price       Float
   stock       Int         @default(0)
   imageUrl    String
@@ -38,6 +44,21 @@ model Product {
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
   orderItems  OrderItem[]
+  reviews     Review[]
+}
+
+model Review {
+  id               String   @id @default(cuid())
+  rating           Int
+  title            String
+  comment          String
+  authorName       String
+  verifiedPurchase Boolean  @default(true)
+  user             User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId           String?
+  product          Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId        String
+  createdAt        DateTime @default(now())
 }
 
 model Order {
@@ -48,7 +69,9 @@ model Order {
   customerName    String
   shippingAddress String
   totalAmount     Float
-  status          String      @default("PAID") // "PENDING" | "PAID" | "SHIPPED" | "CANCELLED"
+  discountAmount  Float       @default(0)
+  couponCode      String?
+  status          String      @default("PAID") // "PENDING" | "PAID" | "SHIPPED" | "DELIVERED" | "CANCELLED"
   stripeSessionId String?
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt

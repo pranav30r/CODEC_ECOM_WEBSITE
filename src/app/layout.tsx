@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
+import { ToastProvider } from "@/context/ToastContext";
 import { CartProvider } from "@/context/CartContext";
+import { WishlistProvider } from "@/context/WishlistContext";
 import Navbar from "@/components/Navbar";
 import CartDrawer from "@/components/CartDrawer";
-import { ShieldCheck, HelpCircle, Gift, Star, Award, Zap } from "lucide-react";
+import WishlistDrawer from "@/components/WishlistDrawer";
 
 export const metadata: Metadata = {
-  title: "Pranav Tech | Premium Electronics & Audio",
-  description: "Next-gen e-commerce platform with real-time inventory, Omnipay multi-gateway checkout, and Admin Hub.",
+  title: "Pranav Tech | Electronics & Audio",
+  description:
+    "Curated flagship smartphones, studio audio, laptops, and wearables with express delivery across India.",
 };
 
 export default function RootLayout({
@@ -18,70 +21,63 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col bg-[#f8fafc] text-[#0f172a] antialiased">
-        <AuthProvider>
-          <CartProvider>
-            <Navbar />
-            <CartDrawer />
-            <main className="flex-1">{children}</main>
-            <footer className="bg-[#0f172a] text-white border-t border-slate-800 mt-20 text-sm">
-              <div className="max-w-[1600px] mx-auto px-6 lg:px-12 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-slate-300">
-                <div>
-                  <div className="flex items-center gap-2 mb-3">
-                    <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-400 text-white flex items-center justify-center font-bold text-sm">
-                      ⚡
+      <body className="min-h-screen flex flex-col bg-white text-[#111111]">
+        <ToastProvider>
+          <AuthProvider>
+            <WishlistProvider>
+              <CartProvider>
+                <Navbar />
+                <CartDrawer />
+                <WishlistDrawer />
+                <main className="flex-1">{children}</main>
+                <footer className="bg-[#111111] text-neutral-300 border-t border-neutral-800 mt-20 text-sm">
+                  <div className="max-w-[1600px] mx-auto px-6 lg:px-12 py-14 grid grid-cols-2 md:grid-cols-4 gap-10">
+                    <div className="space-y-3">
+                      <span className="font-extrabold text-white text-lg tracking-tight block">
+                        PRANAV TECH
+                      </span>
+                      <p className="text-sm text-neutral-400 leading-relaxed">
+                        Authorized retailer for flagship smartphones, laptops, studio headphones, and smart wearables.
+                      </p>
                     </div>
-                    <span className="font-bold text-white text-base sm:text-lg">PRANAV TECH</span>
+                    <div>
+                      <h4 className="text-white font-semibold text-sm mb-3">Shop</h4>
+                      <ul className="space-y-2 text-sm text-neutral-400">
+                        <li>Mobiles &amp; Tablets</li>
+                        <li>Laptops &amp; Electronics</li>
+                        <li>Headphones &amp; Audio</li>
+                        <li>Smartwatches</li>
+                        <li>Appliances &amp; Accessories</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="text-white font-semibold text-sm mb-3">Customer Service</h4>
+                      <ul className="space-y-2 text-sm text-neutral-400">
+                        <li>Express Delivery</li>
+                        <li>7-Day Replacement</li>
+                        <li>Official Brand Warranty</li>
+                        <li>GST Billing</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="text-white font-semibold text-sm mb-3">Storefront</h4>
+                      <p className="text-sm text-neutral-400 leading-relaxed">
+                        Tech Innovation Park, Bengaluru, Karnataka 560103, India.
+                      </p>
+                    </div>
                   </div>
-                  <p className="text-sm text-slate-400 leading-relaxed">
-                    A full-stack e-commerce mini project built using Next.js 15, React 19, TypeScript, Tailwind CSS, Prisma ORM, and Omnipay multi-gateway architecture.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="text-slate-400 font-bold uppercase text-sm tracking-wider mb-3">CATEGORIES</h4>
-                  <ul className="space-y-2 text-sm text-slate-300">
-                    <li>Mobiles & Tablets</li>
-                    <li>Laptops & Electronics</li>
-                    <li>Headphones & Audio</li>
-                    <li>Smartwatches</li>
-                    <li>Appliances</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-slate-400 font-bold uppercase text-sm tracking-wider mb-3">KEY FEATURES</h4>
-                  <ul className="space-y-2 text-sm text-slate-300">
-                    <li>Omnipay Payment Gateway</li>
-                    <li>Search & Price Filters</li>
-                    <li>Cart & Direct Checkout</li>
-                    <li>JWT Authentication</li>
-                    <li>Admin Inventory Hub</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-slate-400 font-bold uppercase text-sm tracking-wider mb-3">STORE LOCATION</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">
-                    Pranav Tech Store, Tech Innovation Park, Bengaluru, Karnataka, India.
-                  </p>
-                </div>
-              </div>
 
-              <div className="border-t border-slate-800 py-6 px-6 lg:px-12">
-                <div className="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
-                  <div>© 2026 Pranav Tech • Academic Mini-Project</div>
-                  <div className="flex items-center gap-5 text-slate-400">
-                    <span>Next.js 15</span>
-                    <span>•</span>
-                    <span>React 19</span>
-                    <span>•</span>
-                    <span>Tailwind CSS</span>
-                    <span>•</span>
-                    <span>Prisma ORM</span>
+                  <div className="border-t border-neutral-800 py-6 px-6 lg:px-12">
+                    <div className="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-500">
+                      <div>© 2026 Pranav Tech. All rights reserved.</div>
+                      <div>INR (₹) • India</div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            </footer>
-          </CartProvider>
-        </AuthProvider>
+                </footer>
+              </CartProvider>
+            </WishlistProvider>
+          </AuthProvider>
+        </ToastProvider>
       </body>
     </html>
   );

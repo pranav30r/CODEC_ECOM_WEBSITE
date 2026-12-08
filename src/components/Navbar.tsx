@@ -1,122 +1,238 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
+import { useWishlist } from "@/context/WishlistContext";
+import { usePathname, useRouter } from "next/navigation";
 import {
-  Search,
   ShoppingBag,
-  User,
+  Search,
+  LogOut,
   Package,
   Shield,
-  LogOut,
   ChevronDown,
   Menu,
   X,
-  Cpu,
+  Heart,
+  User,
+  ArrowRight,
 } from "lucide-react";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const { totalCount, setIsCartOpen } = useCart();
+  const { items: wishlistItems, setIsWishlistOpen } = useWishlist();
+  const pathname = usePathname();
+  const router = useRouter();
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdown, setUserDropdown] = useState(false);
-  const pathname = usePathname();
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        inputRef.current?.focus();
+        setSearchOpen(true);
+      } else if (e.key === "Escape") {
+        setSearchOpen(false);
+        inputRef.current?.blur();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const onClickOutside = (e: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onClickOutside);
+    return () => document.removeEventListener("mousedown", onClickOutside);
+  }, []);
+
+  useEffect(() => {
+    if (!searchQuery.trim()) {
+      setSearchResults([]);
+      return;
+    }
+    setSearching(true);
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/products?search=${encodeURIComponent(searchQuery)}&limit=6`);
+        const data = await res.json();
+        if (Array.isArray(data)) setSearchResults(data);
+      } catch (e) {
+        console.error(e);
+      } finally {
+        setSearching(false);
+      }
+    }, 180);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
   return (
-    <header className="sticky top-0 z-50 glass-header border-b border-slate-800 text-white shadow-xl">
-      <div className="max-w-[1600px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6 sm:gap-10">
-        {/* Brand Logo & Title */}
-        <Link href="/" className="flex items-center gap-3.5 group flex-shrink-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-emerald-400 p-0.5 shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
-            <div className="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-              <Cpu className="w-6 h-6 text-indigo-400 group-hover:text-emerald-400 transition-colors" />
-            </div>
-          </div>
-          <div className="leading-tight">
-            <span className="text-xl sm:text-2xl font-black tracking-tight text-white flex items-center gap-1.5">
-              PRANAV <span className="text-emerald-400 font-extrabold">TECH</span>
-            </span>
-            <span className="text-sm text-slate-400 font-semibold tracking-wider uppercase block">
-              Electronics & Audio Store
-            </span>
-          </div>
+    <header className="sticky top-0 z-40 bg-white border-b border-neutral-200">
+      {/* Subtle Retail Announcement Strip */}
+      <div className="bg-[#111111] text-neutral-300 text-sm py-2 px-6 lg:px-12">
+        <div className="max-w-[1600px] mx-auto flex items-center justify-between">
+          <span>Free express delivery across India • Official brand warranty on all hardware</span>
+          <span className="hidden sm:inline text-neutral-400">
+            Use code <strong className="text-white font-semibold">PRANAV10</strong> at checkout
+          </span>
+        </div>
+      </div>
+
+      {/* Main White Retail Header */}
+      <div className="max-w-[1600px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
+        {/* Wordmark */}
+        <Link href="/" className="flex items-baseline gap-2 flex-shrink-0">
+          <span className="text-2xl font-extrabold tracking-tight text-[#111111]">
+            PRANAV
+          </span>
+          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-neutral-500">
+            Tech
+          </span>
         </Link>
 
-        {/* Search Bar - 48-52px Tall */}
-        <div className="flex-1 max-w-2xl relative hidden md:block">
-          <div className="relative flex items-center bg-slate-900/90 border border-slate-700/80 rounded-2xl shadow-inner overflow-hidden h-12 focus-within:border-indigo-500 transition-colors">
-            <Search className="w-5 h-5 text-slate-400 ml-4 flex-shrink-0" />
+        {/* Clean Retail Search Input */}
+        <div ref={searchRef} className="flex-1 max-w-xl relative hidden md:block">
+          <div className="relative flex items-center bg-[#f5f5f7] border border-transparent focus-within:border-neutral-400 focus-within:bg-white rounded-xl h-12 transition-colors">
+            <Search className="w-5 h-5 text-neutral-500 ml-4 flex-shrink-0" />
             <input
+              ref={inputRef}
               type="text"
-              placeholder="Search flagship audio, smartphones, laptops, smartwatches..."
-              onClick={() => {
-                if (pathname !== "/") window.location.href = "/";
+              value={searchQuery}
+              onFocus={() => setSearchOpen(true)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setSearchOpen(true);
               }}
-              className="w-full px-3.5 py-2 text-sm sm:text-base text-slate-200 placeholder-slate-400 bg-transparent focus:outline-none"
+              placeholder="Search iPhone 15, MacBook, Sony headphones..."
+              className="w-full px-3.5 py-2 text-base text-[#111111] placeholder-neutral-500 bg-transparent focus:outline-none"
             />
-            <span className="text-xs bg-slate-800 text-slate-400 font-mono px-2.5 py-1 rounded-lg mr-3 border border-slate-700">
-              Ctrl+K
-            </span>
+            {searchQuery && (
+              <button
+                onClick={() => {
+                  setSearchQuery("");
+                  setSearchResults([]);
+                }}
+                className="text-neutral-500 hover:text-[#111111] mr-3.5 cursor-pointer"
+                aria-label="Clear search"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            )}
           </div>
+
+          {searchOpen && searchQuery.trim().length > 0 && (
+            <div className="absolute left-0 right-0 top-14 bg-white text-[#111111] rounded-xl shadow-xl border border-neutral-200 overflow-hidden z-50">
+              {searching ? (
+                <div className="p-5 text-sm text-neutral-500">Searching...</div>
+              ) : searchResults.length === 0 ? (
+                <div className="p-5 text-sm text-neutral-500">
+                  No products found for &ldquo;{searchQuery}&rdquo;
+                </div>
+              ) : (
+                <div className="divide-y divide-neutral-100 max-h-96 overflow-y-auto">
+                  {searchResults.map((item) => (
+                    <button
+                      key={item.id}
+                      onClick={() => {
+                        setSearchOpen(false);
+                        setSearchQuery("");
+                        router.push(`/products/${item.id}`);
+                      }}
+                      className="w-full px-5 py-3.5 flex items-center gap-4 hover:bg-[#f5f5f7] transition text-left cursor-pointer"
+                    >
+                      <img
+                        src={item.imageUrl}
+                        alt={item.title}
+                        className="w-12 h-12 rounded-lg object-contain bg-[#f5f5f7] p-1 flex-shrink-0"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <p className="font-semibold text-[#111111] text-base truncate">
+                          {item.title}
+                        </p>
+                        <p className="text-sm text-neutral-500">
+                          {item.brand} · {item.category?.name}
+                        </p>
+                      </div>
+                      <span className="font-bold text-[#111111] text-base flex-shrink-0">
+                        ₹{item.price.toLocaleString("en-IN")}
+                      </span>
+                      <ArrowRight className="w-5 h-5 text-neutral-400" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
-        {/* Action Controls */}
-        <div className="flex items-center gap-4 text-sm sm:text-base font-semibold">
-          {/* Admin shortcut */}
+        {/* Navigation & Actions */}
+        <div className="flex items-center gap-2 sm:gap-3 text-sm sm:text-base font-medium">
           <Link
             href="/admin"
-            className={`hidden lg:flex items-center gap-2 h-12 px-5 rounded-2xl border transition-all ${
+            className={`hidden xl:flex items-center gap-2 h-11 px-4 rounded-xl transition ${
               pathname === "/admin"
-                ? "bg-indigo-600/25 text-indigo-300 border-indigo-500/50"
-                : "text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white hover:bg-slate-900"
+                ? "bg-[#f5f5f7] text-[#111111] font-semibold"
+                : "text-neutral-600 hover:text-[#111111] hover:bg-[#f5f5f7]"
             }`}
           >
-            <Shield className="w-5 h-5 text-indigo-400" />
-            <span>Store Admin</span>
+            <Shield className="w-5 h-5" />
+            <span>Admin</span>
           </Link>
 
-          {/* User Button */}
           {user ? (
             <div className="relative">
               <button
                 onClick={() => setUserDropdown(!userDropdown)}
-                className="flex items-center gap-2.5 h-12 px-4 rounded-2xl bg-slate-900 border border-slate-700/80 hover:border-slate-600 transition"
+                className="flex items-center gap-2 h-11 px-3.5 rounded-xl hover:bg-[#f5f5f7] text-[#111111] transition cursor-pointer"
               >
-                <div className="w-7 h-7 rounded-xl bg-indigo-600 flex items-center justify-center text-xs font-bold text-white">
-                  {user.name.charAt(0).toUpperCase()}
-                </div>
-                <span className="text-sm font-bold max-w-[120px] truncate text-slate-200">{user.name}</span>
-                <ChevronDown className="w-5 h-5 text-slate-400" />
+                <User className="w-5 h-5 text-neutral-700" />
+                <span className="text-sm sm:text-base font-semibold max-w-[110px] truncate hidden sm:inline">
+                  {user.name}
+                </span>
+                <ChevronDown className="w-5 h-5 text-neutral-500" />
               </button>
 
               {userDropdown && (
                 <div
                   onMouseLeave={() => setUserDropdown(false)}
-                  className="absolute right-0 top-14 w-64 bg-slate-900 rounded-2xl shadow-2xl text-slate-200 py-2 text-sm border border-slate-800 z-50 animate-in fade-in zoom-in-95"
+                  className="absolute right-0 top-13 w-64 bg-white rounded-xl shadow-xl text-[#111111] py-2 text-sm border border-neutral-200 z-50"
                 >
-                  <div className="px-5 py-3 border-b border-slate-800">
-                    <p className="font-bold text-white text-base">{user.name}</p>
-                    <p className="text-sm text-slate-400 truncate mt-0.5">{user.email}</p>
+                  <div className="px-5 py-3 border-b border-neutral-100">
+                    <p className="font-bold text-base">{user.name}</p>
+                    <p className="text-sm text-neutral-500 truncate">{user.email}</p>
                   </div>
                   <Link
                     href="/orders"
                     onClick={() => setUserDropdown(false)}
-                    className="flex items-center gap-2.5 px-5 py-3 hover:bg-slate-800 text-slate-300 hover:text-white"
+                    className="flex items-center gap-2.5 px-5 py-3 hover:bg-[#f5f5f7] text-neutral-700"
                   >
-                    <Package className="w-5 h-5 text-emerald-400" />
+                    <Package className="w-5 h-5" />
                     <span>My Orders</span>
                   </Link>
                   {user.role === "ADMIN" && (
                     <Link
                       href="/admin"
                       onClick={() => setUserDropdown(false)}
-                      className="flex items-center gap-2.5 px-5 py-3 hover:bg-slate-800 text-indigo-300 font-semibold"
+                      className="flex items-center gap-2.5 px-5 py-3 hover:bg-[#f5f5f7] text-neutral-700 font-semibold"
                     >
-                      <Shield className="w-5 h-5 text-indigo-400" />
-                      <span>Admin Hub</span>
+                      <Shield className="w-5 h-5" />
+                      <span>Store Admin</span>
                     </Link>
                   )}
                   <button
@@ -124,7 +240,7 @@ export default function Navbar() {
                       logout();
                       setUserDropdown(false);
                     }}
-                    className="w-full text-left flex items-center gap-2.5 px-5 py-3 hover:bg-red-500/10 text-red-400 border-t border-slate-800"
+                    className="w-full text-left flex items-center gap-2.5 px-5 py-3 hover:bg-red-50 text-red-600 font-semibold border-t border-neutral-100 mt-1 cursor-pointer"
                   >
                     <LogOut className="w-5 h-5" />
                     <span>Sign Out</span>
@@ -135,62 +251,78 @@ export default function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="h-12 flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-6 rounded-2xl text-sm sm:text-base font-bold transition shadow-lg shadow-indigo-600/25 active:scale-95"
+              className="h-11 px-4 rounded-xl hover:bg-[#f5f5f7] text-[#111111] font-semibold transition flex items-center gap-2"
             >
               <User className="w-5 h-5" />
-              <span>Sign In</span>
+              <span className="hidden sm:inline">Sign In</span>
             </Link>
           )}
 
-          {/* Cart Pill - min 48px height */}
+          {/* Wishlist */}
           <button
-            onClick={() => setIsCartOpen(true)}
-            className="flex items-center gap-2.5 h-12 px-5 rounded-2xl bg-slate-900 border border-slate-700/80 hover:border-slate-600 text-slate-200 hover:text-white transition relative active:scale-95"
+            onClick={() => setIsWishlistOpen(true)}
+            className="relative flex items-center justify-center w-11 h-11 rounded-xl hover:bg-[#f5f5f7] text-[#111111] transition cursor-pointer"
+            aria-label="Open wishlist"
+            title="Saved items"
           >
-            <div className="relative">
-              <ShoppingBag className="w-5 h-5 text-emerald-400" />
-              {totalCount > 0 && (
-                <span className="absolute -top-2.5 -right-2.5 bg-emerald-500 text-slate-950 font-black text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-md">
-                  {totalCount}
-                </span>
-              )}
-            </div>
-            <span className="font-bold">Cart</span>
+            <Heart className="w-6 h-6" />
+            {wishlistItems.length > 0 && (
+              <span className="absolute top-1 right-1 bg-[#111111] text-white font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center">
+                {wishlistItems.length}
+              </span>
+            )}
           </button>
 
-          {/* Mobile hamburger */}
+          {/* Bag / Cart */}
+          <button
+            onClick={() => setIsCartOpen(true)}
+            className="flex items-center gap-2.5 h-11 px-5 bg-[#111111] hover:bg-neutral-800 text-white rounded-xl font-semibold text-sm sm:text-base transition cursor-pointer"
+          >
+            <ShoppingBag className="w-5 h-5" />
+            <span className="hidden sm:inline">Bag</span>
+            {totalCount > 0 && (
+              <span className="bg-white text-[#111111] font-bold text-xs px-2 py-0.5 rounded-full">
+                {totalCount}
+              </span>
+            )}
+          </button>
+
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-3 rounded-2xl text-slate-400 hover:text-white hover:bg-slate-800"
+            className="md:hidden p-2.5 text-neutral-700 hover:bg-[#f5f5f7] rounded-xl"
+            aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-slate-900 text-slate-200 border-t border-slate-800 px-6 py-4 space-y-3 text-sm">
-          <Link
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2.5 font-semibold text-emerald-400 text-base"
-          >
+        <div className="md:hidden bg-white border-t border-neutral-200 px-6 py-4 space-y-3 text-base text-[#111111]">
+          <div className="relative flex items-center bg-[#f5f5f7] rounded-xl h-12 px-3">
+            <Search className="w-5 h-5 text-neutral-500 mr-2.5" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && searchResults[0]) {
+                  setMobileMenuOpen(false);
+                  router.push(`/products/${searchResults[0].id}`);
+                }
+              }}
+              placeholder="Search products..."
+              className="w-full bg-transparent text-[#111111] placeholder-neutral-500 focus:outline-none text-base"
+            />
+          </div>
+          <Link href="/" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-semibold">
             Storefront
           </Link>
-          <Link
-            href="/orders"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2.5 text-slate-300 font-medium text-base"
-          >
+          <Link href="/orders" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-semibold">
             My Orders
           </Link>
-          <Link
-            href="/admin"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2.5 text-indigo-300 font-bold text-base"
-          >
-            Store Admin Dashboard
+          <Link href="/admin" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-semibold">
+            Store Admin
           </Link>
         </div>
       )}
