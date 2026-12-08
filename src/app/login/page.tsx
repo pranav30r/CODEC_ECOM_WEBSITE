@@ -43,37 +43,35 @@ export default function LoginPage() {
     <div className="max-w-4xl mx-auto px-6 py-16">
       <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[480px]">
         {/* Left Column: Brand Showcase */}
-        <div className="md:col-span-5 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-10 flex flex-col justify-between">
+        <div className="md:col-span-5 bg-[#111111] text-white p-10 flex flex-col justify-between">
           <div className="space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-emerald-400 text-white flex items-center justify-center font-bold">
-                <Cpu className="w-5 h-5 text-white" />
-              </div>
-              <span className="font-extrabold text-lg sm:text-xl tracking-tight">PRANAV TECH</span>
+            <div className="flex items-center gap-2">
+              <span className="font-extrabold text-xl tracking-tight">PRANAV</span>
+              <span className="text-sm font-semibold uppercase tracking-[0.2em] text-neutral-400">Tech</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight">Welcome Back</h2>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Sign in to manage your cart, track orders, or access the store inventory admin dashboard.
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">Welcome Back</h2>
+            <p className="text-neutral-300 text-sm sm:text-base leading-relaxed">
+              Sign in to manage your bag, track orders, or access the store inventory admin hub.
             </p>
           </div>
-          <div className="text-sm text-slate-400">
-            <span className="text-emerald-400 font-bold">College Mini-Project</span> • Secure Auth & Omnipay
+          <div className="text-sm text-neutral-400">
+            <span className="text-white font-semibold">Pranav Tech</span> · Secure Auth &amp; Omnipay
           </div>
         </div>
 
         {/* Right Column: Form */}
         <div className="md:col-span-7 p-8 sm:p-10 flex flex-col justify-between space-y-6">
           <div className="space-y-5">
-            {/* Quick Demo Pre-fill Buttons - Min 44px height */}
-            <div className="p-4 bg-indigo-50/70 border border-indigo-100 rounded-2xl space-y-2">
-              <span className="font-bold text-indigo-900 block text-sm uppercase tracking-wider">
-                1-Click Quick Demo Sign-In:
+            {/* Quick Demo Pre-fill Buttons */}
+            <div className="p-4 bg-[#f5f5f7] border border-neutral-200 rounded-xl space-y-2">
+              <span className="font-semibold text-[#111111] block text-sm uppercase tracking-wider">
+                Quick Demo Sign-In
               </span>
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => handleQuickDemo("admin")}
-                  className="h-11 px-3 bg-purple-50 text-purple-700 hover:bg-purple-100 rounded-xl font-bold border border-purple-200 text-sm flex items-center justify-center gap-2 cursor-pointer transition"
+                  className="h-11 px-3 bg-white text-[#111111] hover:border-[#111111] rounded-xl font-semibold border border-neutral-300 text-sm flex items-center justify-center gap-2 cursor-pointer transition"
                 >
                   <ShieldCheck className="w-5 h-5" />
                   <span>Store Admin</span>
@@ -81,7 +79,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => handleQuickDemo("user")}
-                  className="h-11 px-3 bg-white text-indigo-700 hover:bg-slate-50 rounded-xl font-bold border border-indigo-300 text-sm flex items-center justify-center gap-2 shadow-xs cursor-pointer transition"
+                  className="h-11 px-3 bg-white text-[#111111] hover:border-[#111111] rounded-xl font-semibold border border-neutral-300 text-sm flex items-center justify-center gap-2 cursor-pointer transition"
                 >
                   <User className="w-5 h-5" />
                   <span>Customer Demo</span>

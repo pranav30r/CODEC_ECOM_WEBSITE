@@ -92,8 +92,8 @@ export default function CheckoutSuccessPage({
               <span className="font-semibold text-slate-800">{order.customerName}</span>
             </div>
             <div className="flex justify-between pt-3 text-lg font-bold">
-              <span className="text-slate-900">Total Paid</span>
-              <span className="text-2xl font-black text-indigo-600">
+              <span className="text-[#111111]">Total Paid</span>
+              <span className="text-2xl font-bold text-[#111111]">
                 ₹{order.totalAmount.toLocaleString("en-IN")}
               </span>
             </div>
@@ -105,14 +105,14 @@ export default function CheckoutSuccessPage({
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
         <Link
           href="/orders"
-          className="w-full sm:w-auto h-12 px-8 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl text-base shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 transition"
+          className="w-full sm:w-auto h-12 px-8 bg-[#111111] hover:bg-neutral-800 text-white font-semibold rounded-xl text-base flex items-center justify-center gap-2 transition"
         >
           <Package className="w-5 h-5" />
           <span>View My Orders</span>
         </Link>
         <Link
           href="/"
-          className="w-full sm:w-auto h-12 px-8 bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold rounded-2xl text-base transition flex items-center justify-center gap-2"
+          className="w-full sm:w-auto h-12 px-8 bg-white border border-neutral-300 hover:border-[#111111] text-[#111111] font-semibold rounded-xl text-base transition flex items-center justify-center gap-2"
         >
           <ShoppingBag className="w-5 h-5" />
           <span>Continue Shopping</span>

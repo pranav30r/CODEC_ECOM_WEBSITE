@@ -34,25 +34,19 @@ export default function RegisterPage() {
     <div className="max-w-4xl mx-auto px-6 py-16">
       <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[500px]">
         {/* Left Column: Brand Showcase */}
-        <div className="md:col-span-5 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-10 flex flex-col justify-between">
+        <div className="md:col-span-5 bg-[#111111] text-white p-10 flex flex-col justify-between">
           <div className="space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-emerald-400 text-white flex items-center justify-center font-bold">
-                <Cpu className="w-6 h-6 text-white" />
-              </div>
-              <span className="font-extrabold text-xl tracking-tight">PRANAV TECH</span>
+            <div className="flex items-center gap-2">
+              <span className="font-extrabold text-xl tracking-tight">PRANAV</span>
+              <span className="text-sm font-semibold uppercase tracking-[0.2em] text-neutral-400">Tech</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight">Create Account</h2>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Join Pranav Tech to experience instant electronic item checkout, track deliveries, and manage your profile.
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">Create Account</h2>
+            <p className="text-neutral-300 text-sm sm:text-base leading-relaxed">
+              Join Pranav Tech for fast checkout, order tracking, and saved wishlists.
             </p>
-            <div className="inline-flex items-center gap-2 bg-indigo-900/60 border border-indigo-700/60 px-3.5 py-1.5 rounded-full text-sm text-indigo-200 font-semibold">
-              <Sparkles className="w-5 h-5 text-emerald-400" />
-              Direct access to all products
-            </div>
           </div>
-          <div className="text-sm text-slate-400">
-            <span className="text-emerald-400 font-bold">Academic Project</span> • Omnipay Demo
+          <div className="text-sm text-neutral-400">
+            <span className="text-white font-semibold">Pranav Tech</span> · Omnipay Checkout
           </div>
         </div>
 

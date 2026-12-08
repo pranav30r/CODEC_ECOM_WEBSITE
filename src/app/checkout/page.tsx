@@ -284,55 +284,55 @@ export default function CheckoutPage() {
               <button
                 type="button"
                 onClick={() => setPaymentOption("card")}
-                className={`p-4 rounded-2xl border text-center transition-all cursor-pointer ${
+                className={`p-4 rounded-xl border text-center transition-all cursor-pointer ${
                   paymentOption === "card"
-                    ? "border-indigo-600 bg-indigo-50/50 shadow-md"
-                    : "border-slate-200 hover:border-slate-300 bg-slate-50/50"
+                    ? "border-[#111111] bg-[#f5f5f7]"
+                    : "border-neutral-200 hover:border-neutral-400 bg-white"
                 }`}
               >
                 <CreditCard
                   className={`w-6 h-6 mx-auto mb-1.5 ${
-                    paymentOption === "card" ? "text-indigo-600" : "text-slate-400"
+                    paymentOption === "card" ? "text-[#111111]" : "text-neutral-400"
                   }`}
                 />
-                <span className="font-bold text-sm sm:text-base text-slate-900 block">Credit / Debit</span>
-                <span className="text-sm text-slate-500">Omnipay Card</span>
+                <span className="font-bold text-sm sm:text-base text-[#111111] block">Credit / Debit</span>
+                <span className="text-sm text-neutral-500">Omnipay Card</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setPaymentOption("upi")}
-                className={`p-4 rounded-2xl border text-center transition-all cursor-pointer ${
+                className={`p-4 rounded-xl border text-center transition-all cursor-pointer ${
                   paymentOption === "upi"
-                    ? "border-indigo-600 bg-indigo-50/50 shadow-md"
-                    : "border-slate-200 hover:border-slate-300 bg-slate-50/50"
+                    ? "border-[#111111] bg-[#f5f5f7]"
+                    : "border-neutral-200 hover:border-neutral-400 bg-white"
                 }`}
               >
                 <Smartphone
                   className={`w-6 h-6 mx-auto mb-1.5 ${
-                    paymentOption === "upi" ? "text-indigo-600" : "text-slate-400"
+                    paymentOption === "upi" ? "text-[#111111]" : "text-neutral-400"
                   }`}
                 />
-                <span className="font-bold text-sm sm:text-base text-slate-900 block">UPI / QR</span>
-                <span className="text-sm text-slate-500">GPay, PhonePe</span>
+                <span className="font-bold text-sm sm:text-base text-[#111111] block">UPI / QR</span>
+                <span className="text-sm text-neutral-500">GPay, PhonePe</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setPaymentOption("stripe")}
-                className={`p-4 rounded-2xl border text-center transition-all cursor-pointer ${
+                className={`p-4 rounded-xl border text-center transition-all cursor-pointer ${
                   paymentOption === "stripe"
-                    ? "border-indigo-600 bg-indigo-50/50 shadow-md"
-                    : "border-slate-200 hover:border-slate-300 bg-slate-50/50"
+                    ? "border-[#111111] bg-[#f5f5f7]"
+                    : "border-neutral-200 hover:border-neutral-400 bg-white"
                 }`}
               >
                 <Lock
                   className={`w-6 h-6 mx-auto mb-1.5 ${
-                    paymentOption === "stripe" ? "text-indigo-600" : "text-slate-400"
+                    paymentOption === "stripe" ? "text-[#111111]" : "text-neutral-400"
                   }`}
                 />
-                <span className="font-bold text-sm sm:text-base text-slate-900 block">Stripe API</span>
-                <span className="text-sm text-slate-500">Checkout Session</span>
+                <span className="font-bold text-sm sm:text-base text-[#111111] block">Stripe API</span>
+                <span className="text-sm text-neutral-500">Checkout Session</span>
               </button>
             </div>
 
@@ -503,9 +503,9 @@ export default function CheckoutPage() {
                 <span>Express Shipping</span>
                 <span className="text-emerald-600 font-bold">Free</span>
               </div>
-              <div className="pt-3 border-t border-slate-200 flex justify-between text-xl sm:text-2xl font-black text-slate-900">
+              <div className="pt-3 border-t border-neutral-200 flex justify-between text-xl sm:text-2xl font-bold text-[#111111]">
                 <span>Total Amount</span>
-                <span className="text-indigo-600">₹{finalPayable.toLocaleString("en-IN")}</span>
+                <span>₹{finalPayable.toLocaleString("en-IN")}</span>
               </div>
             </div>
 
@@ -514,7 +514,7 @@ export default function CheckoutPage() {
               type="button"
               onClick={() => handleCheckout()}
               disabled={loading}
-              className="w-full h-13 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base uppercase tracking-wider rounded-2xl shadow-xl shadow-indigo-600/30 flex items-center justify-center gap-2.5 transition active:scale-98 disabled:opacity-50 cursor-pointer"
+              className="w-full h-13 py-4 bg-[#111111] hover:bg-neutral-800 text-white font-semibold text-base rounded-xl flex items-center justify-center gap-2.5 transition disabled:opacity-50 cursor-pointer"
             >
               {loading ? (
                 <>
