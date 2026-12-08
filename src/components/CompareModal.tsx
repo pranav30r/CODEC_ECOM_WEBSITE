@@ -30,10 +30,10 @@ export default function CompareModal({ products, isOpen, onClose, onRemove }: Co
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs">
       <div className="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] overflow-hidden shadow-2xl border border-slate-200 flex flex-col">
-        <div className="bg-[#0f172a] text-white px-8 py-5 flex items-center justify-between border-b border-slate-800">
+        <div className="bg-[#111111] text-white px-8 py-5 flex items-center justify-between border-b border-neutral-800">
           <div>
-            <h2 className="text-xl font-bold">Compare Hardware Specifications</h2>
-            <p className="text-sm text-slate-400">Side-by-side comparison ({products.length} items)</p>
+            <h2 className="text-xl font-bold">Compare Specifications</h2>
+            <p className="text-sm text-neutral-400">Side-by-side comparison ({products.length} items)</p>
           </div>
           <button
             onClick={onClose}
@@ -128,10 +128,10 @@ export default function CompareModal({ products, isOpen, onClose, onRemove }: Co
                     <button
                       onClick={() => addToCart(p, 1)}
                       disabled={p.stock <= 0}
-                      className="w-full h-11 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
+                      className="w-full h-11 bg-[#111111] hover:bg-neutral-800 text-white font-semibold rounded-xl flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
                     >
                       <ShoppingCart className="w-5 h-5" />
-                      <span>Add to Cart</span>
+                      <span>Add to Bag</span>
                     </button>
                   </td>
                 ))}

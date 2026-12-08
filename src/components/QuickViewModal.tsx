@@ -37,7 +37,7 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
         </button>
 
         {/* Image */}
-        <div className="md:col-span-5 bg-slate-50 p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-slate-100">
+        <div className="md:col-span-5 bg-[#f5f5f7] p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-neutral-200">
           <img src={product.imageUrl} alt={product.title} className="max-h-72 object-contain" />
         </div>
 
@@ -45,27 +45,28 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
         <div className="md:col-span-7 p-8 space-y-5 flex flex-col justify-between">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2.5 text-sm">
-              <span className="font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-xl border border-indigo-200">
+              <span className="font-semibold uppercase tracking-wider text-neutral-500">
                 {product.brand || "Pranav Tech"}
               </span>
-              <span className="inline-flex items-center gap-1.5 font-bold text-amber-950 bg-amber-50 px-3 py-1 rounded-xl border border-amber-200">
-                <Star className="w-[18px] h-[18px] fill-amber-400 stroke-amber-400" />
+              <span className="text-neutral-300">·</span>
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#111111]">
+                <Star className="w-[18px] h-[18px] fill-[#111111] stroke-[#111111]" />
                 {product.rating.toFixed(1)}
               </span>
-              <span className="font-semibold text-emerald-700 flex items-center gap-1">
+              <span className="font-medium text-neutral-600 flex items-center gap-1">
                 <ShieldCheck className="w-[18px] h-[18px]" />
                 {product.stock > 0 ? `${product.stock} in stock` : "Out of Stock"}
               </span>
             </div>
 
-            <h2 className="text-2xl font-extrabold text-slate-900 leading-snug pr-8">{product.title}</h2>
-            <p className="text-base text-slate-600 leading-relaxed">{product.description}</p>
+            <h2 className="text-2xl font-extrabold text-[#111111] leading-snug pr-8">{product.title}</h2>
+            <p className="text-base text-neutral-600 leading-relaxed">{product.description}</p>
 
             {highlights.length > 0 && (
               <ul className="space-y-1.5 pt-1">
                 {highlights.slice(0, 4).map((hl, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-sm text-slate-700 font-medium">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                  <li key={idx} className="flex items-start gap-2 text-sm text-neutral-700 font-medium">
+                    <CheckCircle2 className="w-5 h-5 text-[#111111] flex-shrink-0 mt-0.5" />
                     <span>{hl}</span>
                   </li>
                 ))}
@@ -73,27 +74,27 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
             )}
 
             <div className="flex items-baseline gap-3 pt-2">
-              <span className="text-3xl font-black text-slate-900">
+              <span className="text-3xl font-bold text-[#111111]">
                 ₹{product.price.toLocaleString("en-IN")}
               </span>
-              <span className="text-base text-slate-400 line-through">
+              <span className="text-base text-neutral-400 line-through">
                 ₹{mrp.toLocaleString("en-IN")}
               </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100">
-            <div className="flex items-center border border-slate-200 rounded-2xl bg-slate-50 h-12 overflow-hidden">
+          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-neutral-100">
+            <div className="flex items-center border border-neutral-300 rounded-xl bg-white h-12 overflow-hidden">
               <button
                 onClick={() => setQty(Math.max(1, qty - 1))}
-                className="px-4 h-full font-bold text-slate-700 hover:bg-slate-200 cursor-pointer"
+                className="px-4 h-full font-bold text-[#111111] hover:bg-[#f5f5f7] cursor-pointer"
               >
                 -
               </button>
               <span className="px-4 font-bold text-base">{qty}</span>
               <button
                 onClick={() => setQty(Math.min(product.stock || 1, qty + 1))}
-                className="px-4 h-full font-bold text-slate-700 hover:bg-slate-200 cursor-pointer"
+                className="px-4 h-full font-bold text-[#111111] hover:bg-[#f5f5f7] cursor-pointer"
               >
                 +
               </button>
@@ -105,16 +106,16 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
                 onClose();
               }}
               disabled={product.stock <= 0}
-              className="flex-1 h-12 px-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl text-base flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 cursor-pointer disabled:opacity-40"
+              className="flex-1 h-12 px-6 bg-[#111111] hover:bg-neutral-800 text-white font-semibold rounded-xl text-base flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
             >
               <ShoppingCart className="w-5 h-5" />
-              <span>Add to Cart</span>
+              <span>Add to Bag</span>
             </button>
 
             <Link
               href={`/products/${product.id}`}
               onClick={onClose}
-              className="h-12 px-5 border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold rounded-2xl text-sm flex items-center gap-1.5"
+              className="h-12 px-5 border border-neutral-300 hover:border-[#111111] text-[#111111] font-semibold rounded-xl text-sm flex items-center gap-1.5"
             >
               <span>Full Specs</span>
               <ArrowRight className="w-[18px] h-[18px]" />
