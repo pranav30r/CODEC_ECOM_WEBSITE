@@ -16,6 +16,7 @@ import {
   ShoppingBag,
   RefreshCw,
   Zap,
+  Search,
 } from "lucide-react";
 
 export default function AdminPage() {
@@ -25,6 +26,7 @@ export default function AdminPage() {
   const [categories, setCategories] = useState<any[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [inventoryQuery, setInventoryQuery] = useState("");
 
   const [activeTab, setActiveTab] = useState<"inventory" | "orders">("inventory");
 
@@ -223,14 +225,14 @@ export default function AdminPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsAddOpen(true)}
-            className="h-12 px-6 bg-indigo-600 hover:bg-indigo-700 text-white text-sm sm:text-base font-bold rounded-2xl flex items-center gap-2 shadow-lg shadow-indigo-600/25 transition cursor-pointer"
+            className="h-12 px-6 bg-[#111111] hover:bg-neutral-800 text-white text-sm sm:text-base font-semibold rounded-xl flex items-center gap-2 transition cursor-pointer"
           >
             <Plus className="w-5 h-5" />
             <span>Add New Product</span>
           </button>
           <button
             onClick={loadData}
-            className="h-12 w-12 border border-slate-300 rounded-2xl text-slate-600 hover:bg-slate-50 flex items-center justify-center transition cursor-pointer"
+            className="h-12 w-12 border border-neutral-300 rounded-xl text-neutral-700 hover:bg-[#f5f5f7] flex items-center justify-center transition cursor-pointer"
             title="Refresh"
           >
             <RefreshCw className="w-5 h-5" />
@@ -238,74 +240,89 @@ export default function AdminPage() {
         </div>
       </div>
 
-      {/* Metrics - 24-32px bold numbers */}
+      {/* Metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
-          <span className="text-sm font-bold text-slate-400 uppercase tracking-wider block">
+        <div className="bg-white p-6 rounded-2xl border border-neutral-200 space-y-2">
+          <span className="text-sm font-semibold text-neutral-500 uppercase tracking-wider block">
             Total Revenue
           </span>
-          <span className="text-2xl sm:text-3xl font-black text-slate-900 block">
+          <span className="text-2xl sm:text-3xl font-bold text-[#111111] block">
             ₹{stats?.totalRevenue?.toLocaleString("en-IN") || "0"}
           </span>
-          <p className="text-sm text-emerald-600 font-semibold">Processed Online Sales</p>
+          <p className="text-sm text-emerald-700 font-medium">Processed Online Sales</p>
         </div>
 
-        <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
-          <span className="text-sm font-bold text-slate-400 uppercase tracking-wider block">
+        <div className="bg-white p-6 rounded-2xl border border-neutral-200 space-y-2">
+          <span className="text-sm font-semibold text-neutral-500 uppercase tracking-wider block">
             Active Catalog Items
           </span>
-          <span className="text-2xl sm:text-3xl font-black text-slate-900 block">{stats?.productCount || 0}</span>
-          <p className="text-sm text-slate-500">{categories.length} Categories Live</p>
+          <span className="text-2xl sm:text-3xl font-bold text-[#111111] block">{stats?.productCount || 0}</span>
+          <p className="text-sm text-neutral-500">{categories.length} Categories Live</p>
         </div>
 
-        <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
-          <span className="text-sm font-bold text-slate-400 uppercase tracking-wider block">
+        <div className="bg-white p-6 rounded-2xl border border-neutral-200 space-y-2">
+          <span className="text-sm font-semibold text-neutral-500 uppercase tracking-wider block">
             Customer Orders
           </span>
-          <span className="text-2xl sm:text-3xl font-black text-slate-900 block">{stats?.orderCount || 0}</span>
-          <p className="text-sm text-slate-500">Fulfilled & Active</p>
+          <span className="text-2xl sm:text-3xl font-bold text-[#111111] block">{stats?.orderCount || 0}</span>
+          <p className="text-sm text-neutral-500">Fulfilled &amp; Active</p>
         </div>
 
-        <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
-          <span className="text-sm font-bold text-slate-400 uppercase tracking-wider block">
+        <div className="bg-white p-6 rounded-2xl border border-neutral-200 space-y-2">
+          <span className="text-sm font-semibold text-neutral-500 uppercase tracking-wider block">
             Low Stock Alerts
           </span>
-          <span className="text-2xl sm:text-3xl font-black text-amber-600 block">
+          <span className="text-2xl sm:text-3xl font-bold text-amber-700 block">
             {stats?.lowStockProducts?.length || 0}
           </span>
-          <p className="text-sm text-amber-600 font-semibold">&le; 15 units remaining</p>
+          <p className="text-sm text-amber-700 font-medium">&le; 15 units remaining</p>
         </div>
       </div>
 
-      {/* Tabs */}
-      <div className="flex gap-4 border-b border-slate-200">
-        <button
-          onClick={() => setActiveTab("inventory")}
-          className={`pb-3 px-4 text-sm sm:text-base font-bold border-b-2 transition cursor-pointer ${
-            activeTab === "inventory"
-              ? "border-indigo-600 text-indigo-600"
-              : "border-transparent text-slate-500 hover:text-slate-800"
-          }`}
-        >
-          Catalog Inventory ({products.length})
-        </button>
-        <button
-          onClick={() => setActiveTab("orders")}
-          className={`pb-3 px-4 text-sm sm:text-base font-bold border-b-2 transition cursor-pointer ${
-            activeTab === "orders"
-              ? "border-indigo-600 text-indigo-600"
-              : "border-transparent text-slate-500 hover:text-slate-800"
-          }`}
-        >
-          Order Fulfillment ({orders.length})
-        </button>
+      {/* Tabs & Inventory Search */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 pb-1">
+        <div className="flex gap-4">
+          <button
+            onClick={() => setActiveTab("inventory")}
+            className={`pb-3 px-4 text-sm sm:text-base font-semibold border-b-2 transition cursor-pointer ${
+              activeTab === "inventory"
+                ? "border-[#111111] text-[#111111]"
+                : "border-transparent text-neutral-500 hover:text-[#111111]"
+            }`}
+          >
+            Catalog Inventory ({products.length})
+          </button>
+          <button
+            onClick={() => setActiveTab("orders")}
+            className={`pb-3 px-4 text-sm sm:text-base font-semibold border-b-2 transition cursor-pointer ${
+              activeTab === "orders"
+                ? "border-[#111111] text-[#111111]"
+                : "border-transparent text-neutral-500 hover:text-[#111111]"
+            }`}
+          >
+            Order Fulfillment ({orders.length})
+          </button>
+        </div>
+
+        {activeTab === "inventory" && (
+          <div className="relative w-full sm:w-72 mb-2">
+            <Search className="w-5 h-5 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={inventoryQuery}
+              onChange={(e) => setInventoryQuery(e.target.value)}
+              placeholder="Search inventory..."
+              className="w-full h-11 pl-11 pr-4 bg-[#f5f5f7] border border-transparent focus:border-neutral-400 focus:bg-white rounded-xl text-sm sm:text-base focus:outline-none"
+            />
+          </div>
+        )}
       </div>
 
       {/* Table 1: Inventory */}
       {activeTab === "inventory" && (
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-x-auto">
+        <div className="bg-white rounded-2xl border border-neutral-200 overflow-x-auto">
           <table className="w-full text-left text-sm sm:text-base">
-            <thead className="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider text-sm border-b border-slate-200">
+            <thead className="bg-[#f5f5f7] text-neutral-600 font-semibold uppercase tracking-wider text-sm border-b border-neutral-200">
               <tr>
                 <th className="py-4 px-6">Product</th>
                 <th className="py-4 px-6">Category</th>
@@ -315,8 +332,15 @@ export default function AdminPage() {
                 <th className="py-4 px-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
-              {products.map((item) => {
+            <tbody className="divide-y divide-neutral-100">
+              {products
+                .filter(
+                  (p) =>
+                    !inventoryQuery.trim() ||
+                    p.title.toLowerCase().includes(inventoryQuery.toLowerCase()) ||
+                    (p.category?.name || "").toLowerCase().includes(inventoryQuery.toLowerCase())
+                )
+                .map((item) => {
                 const isEditing = editingId === item.id;
 
                 return (
