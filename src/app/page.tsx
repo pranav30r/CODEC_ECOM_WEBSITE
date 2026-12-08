@@ -14,7 +14,20 @@ import {
   GitCompare,
   ChevronLeft,
   ChevronRight,
+  Smartphone,
+  Laptop,
+  Headphones,
+  Watch,
+  Cpu,
 } from "lucide-react";
+
+const CATEGORY_ICONS: Record<string, React.ReactNode> = {
+  mobiles: <Smartphone className="w-6 h-6" />,
+  electronics: <Laptop className="w-6 h-6" />,
+  audio: <Headphones className="w-6 h-6" />,
+  wearables: <Watch className="w-6 h-6" />,
+  appliances: <Cpu className="w-6 h-6" />,
+};
 
 export default function HomePage() {
   const { addToCart } = useCart();
@@ -38,6 +51,14 @@ export default function HomePage() {
   const [quickViewProduct, setQuickViewProduct] = useState<any | null>(null);
   const [compareList, setCompareList] = useState<any[]>([]);
   const [compareModalOpen, setCompareModalOpen] = useState(false);
+  const [recentlyViewed, setRecentlyViewed] = useState<any[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("pranav_recent") || "[]");
+      if (Array.isArray(saved)) setRecentlyViewed(saved);
+    } catch {}
+  }, []);
 
   // Fetch categories & featured spotlight items
   useEffect(() => {
@@ -214,7 +235,50 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 2. Catalog & Filters */}
+      {/* 2. Shop by Category Quick Strip */}
+      {categories.length > 0 && (
+        <section className="max-w-[1600px] mx-auto px-6 lg:px-12 pt-10">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {categories.map((cat) => {
+              const active = selectedCategory === cat.slug;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() =>
+                    setSelectedCategory(active ? "all" : cat.slug)
+                  }
+                  className={`p-5 rounded-2xl border text-left transition flex items-center gap-4 cursor-pointer ${
+                    active
+                      ? "bg-[#111111] border-[#111111] text-white"
+                      : "bg-[#f5f5f7] border-transparent hover:border-neutral-300 text-[#111111]"
+                  }`}
+                >
+                  <div
+                    className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                      active ? "bg-white/10 text-white" : "bg-white text-[#111111]"
+                    }`}
+                  >
+                    {CATEGORY_ICONS[cat.slug] || <Cpu className="w-6 h-6" />}
+                  </div>
+                  <div className="min-w-0">
+                    <span className="font-semibold text-base block truncate">{cat.name}</span>
+                    <span
+                      className={`text-sm ${
+                        active ? "text-neutral-300" : "text-neutral-500"
+                      }`}
+                    >
+                      {active ? "Selected" : "Browse"}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 3. Catalog & Filters */}
       <div className="max-w-[1600px] mx-auto px-6 lg:px-12 pt-12 space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -283,6 +347,52 @@ export default function HomePage() {
           </div>
         )}
       </div>
+
+      {/* 4. Recently Viewed Shelf */}
+      {recentlyViewed.length > 0 && (
+        <section className="max-w-[1600px] mx-auto px-6 lg:px-12 pt-16 space-y-6">
+          <div className="flex items-center justify-between border-t border-neutral-200 pt-10">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
+              Recently Viewed
+            </h2>
+            <button
+              type="button"
+              onClick={() => {
+                localStorage.removeItem("pranav_recent");
+                setRecentlyViewed([]);
+              }}
+              className="text-sm font-medium text-neutral-500 hover:text-[#111111] cursor-pointer"
+            >
+              Clear history
+            </button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            {recentlyViewed.map((item) => (
+              <Link
+                key={item.id}
+                href={`/products/${item.id}`}
+                className="group bg-white rounded-2xl border border-neutral-200 hover:border-neutral-400 p-4 flex items-center gap-4 transition"
+              >
+                <div className="w-16 h-16 rounded-xl bg-[#f5f5f7] p-2 flex-shrink-0 flex items-center justify-center">
+                  <img
+                    src={item.imageUrl}
+                    alt={item.title}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-[#111111] line-clamp-1 group-hover:underline">
+                    {item.title}
+                  </p>
+                  <p className="text-base font-bold text-[#111111] mt-0.5">
+                    ₹{item.price.toLocaleString("en-IN")}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Floating Compare Bar */}
       {compareList.length > 0 && (

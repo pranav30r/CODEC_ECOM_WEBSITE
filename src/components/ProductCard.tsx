@@ -129,13 +129,20 @@ export default function ProductCard({
 
         {/* Price & Action */}
         <div className="pt-4 border-t border-neutral-100 space-y-3">
-          <div className="flex items-baseline gap-2.5">
-            <span className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
-              ₹{product.price.toLocaleString("en-IN")}
-            </span>
-            <span className="text-sm text-neutral-400 line-through">
-              ₹{mrp.toLocaleString("en-IN")}
-            </span>
+          <div className="flex items-baseline justify-between gap-2">
+            <div className="flex items-baseline gap-2.5">
+              <span className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
+                ₹{product.price.toLocaleString("en-IN")}
+              </span>
+              <span className="text-sm text-neutral-400 line-through">
+                ₹{mrp.toLocaleString("en-IN")}
+              </span>
+            </div>
+            {product.stock > 0 && product.stock <= 15 && (
+              <span className="text-sm font-semibold text-amber-700">
+                Only {product.stock} left
+              </span>
+            )}
           </div>
 
           <button
